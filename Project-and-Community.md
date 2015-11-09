@@ -1,3 +1,13 @@
+## Communicate with Us
+
+### Google Groups
+
+The online forum used for communication can be found here: [EclairJS Google Group](https://groups.google.com/d/forum/eclairjs)
+
+### Direct Email
+
+Email us directly at: <a href="mailto:eclairjs@googlegroups.com">eclairjs@googlegroups.com</a>
+
 ## Issue Tracking
 ### Improving EclairJS Nashorn
 
