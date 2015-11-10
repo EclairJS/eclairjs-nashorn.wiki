@@ -5,5 +5,5 @@ Welcome to the central documentation for the **EclairJS Nashorn** project, a wra
 | About EclairJS Node | Community | Installation & Usage | Additional Documentation |
 | -------- | -------- | -------- | -------- |
 | [EclairJS Overview](https://github.com/EclairJS/eclairjs-node/wiki/EclairJS-Overview)   | [Project and Community](https://github.com/EclairJS/eclairjs-node/wiki/Project-and-Community)   |  |  [API Documentation](https://eclairjs.github.io/eclairjs-nashorn/docs/jsdoc/)|
-| [Getting Started](Getting-Started-With-EclairJS-Nashorn)   |   |  |  |
-| [Roadmap](https://github.com/EclairJS/eclairjs-node/wiki/Roadmap)   |   |   | [Development](Development)  |
+| [Getting Started](Getting-Started-With-EclairJS-Nashorn)   |   |  | [Development](Development)  |
+| [Roadmap](https://github.com/EclairJS/eclairjs-node/wiki/Roadmap)   |   |   |   |
