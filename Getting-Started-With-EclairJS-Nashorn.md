@@ -22,4 +22,4 @@ Build the Nashorn JAR as specified in the [README](https://github.com/EclairJS/e
 
 2. If you are comfortable with using **notebooks**, you can follow the section on _Usage with Jupyter Notebooks_ in the [README](https://github.com/EclairJS/eclairjs-nashorn) for this project to start to explore the **EclairJS Nashorn** API and work with Apache Spark through JavaScript.
 
-3. Finally, you can use the **EclairJS Nashorn** Jar with the other component to the **EclairJS** project, [EclairJS Node](https://github.com/EclairJS/eclairjs-node).
+3. Finally, you can use the **EclairJS Nashorn** Jar with [EclairJS Node](https://github.com/EclairJS/eclairjs-node), the other component to **EclairJS**.
