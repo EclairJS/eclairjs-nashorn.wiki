@@ -1,5 +1,3 @@
-## What is _EclairJS Nashorn_?
-
 **EclairJS Nashorn** is part of the **EclairJS** project and is being developed in parallel with **EclairJS Node**.
 
 The purpose of **EclairJS Nashorn** is to expose the [Apache Spark](http://spark.apache.org) programming model to JavaScript.  It consists of an _interpreter_ which instantiates Nashorn, resolves Spark Java method references and initiates code evaluation and also a _Java wrapper_ which, along with Nashorn, execute lambda functions and handle type conversions on Worker nodes.
@@ -22,6 +20,6 @@ Build the Nashorn JAR as specified in the [README](https://github.com/EclairJS/e
  var sparkContext = new SparkContext(conf);
  ```
 
-2. If you are comfortable with using **notebooks**, you can follow the guide to [Running EclairJS Nashorn With Jupyter Notebooks](Running-EclairJS-Nashorn-With-Jupyter-Notebooks) to start to explore the **EclairJS Nashorn** API and work with Apache Spark through JavaScript.
+2. If you are comfortable with using **notebooks**, you can follow the section on _Usage with Jupyter Notebooks_ in the [README](https://github.com/EclairJS/eclairjs-nashorn) for this project to start to explore the **EclairJS Nashorn** API and work with Apache Spark through JavaScript.
 
 3. Finally, you can use the **EclairJS Nashorn** Jar with the other component to the **EclairJS** project, [EclairJS Node](https://github.com/EclairJS/eclairjs-node).
