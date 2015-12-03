@@ -2,7 +2,17 @@ Welcome to the central documentation for the **EclairJS Nashorn** project, a wra
 
 ## Sectional Navigation
 
-| About EclairJS Node | Community | Installation & Usage | Additional Documentation |
-| -------- | -------- | -------- | -------- |
-| [Getting Started](Getting-Started-With-EclairJS-Nashorn) | [Project and Community](https://github.com/EclairJS/eclairjs-node/wiki/Project-and-Community)   | [Build from Source - See README](https://github.com/EclairJS/eclairjs-nashorn/) |  [API Documentation](API-Documentation)|
-| [Roadmap](https://github.com/EclairJS/eclairjs-node/wiki/Roadmap)   |   |  | [Development](Development)  |
+**About EclairJS Nashorn**
+- [Getting Started](Getting-Started-With-EclairJS-Nashorn)
+- [Roadmap](https://github.com/EclairJS/eclairjs-node/wiki/Roadmap)
+
+**Installation & Usage**
+- [Build from Source - See README](https://github.com/EclairJS/eclairjs-nashorn/)
+
+**Community**
+- [Project and Community](https://github.com/EclairJS/eclairjs-node/wiki/Project-and-Community)
+
+**Additional Documentation**
+- [API Documentation](API-Documentation)
+- [Development](Development)
+
