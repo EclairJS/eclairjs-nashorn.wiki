@@ -14,4 +14,4 @@ The documentation for JavaScript API's is generated from the source code using [
 1. When complete checkout master ````git checkout master````.
 
 ## Implementation Scorecard
-The list of what is yet to be implemented
+The list of what is yet to be implemented is [here](Implementation-scorecard)
