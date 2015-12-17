@@ -1,20 +1,20 @@
-Classes/Files to implement, x indicates implemented
+Classes/Files to implement, **Bold** indicates implemented
 
 * org.apache.spark.Accumulable   2 constructor(s)
   * $plus$eq
-  * add
   * $plus$plus$eq
-  * merge
-  * value
+  * add
   * localValue
-  * value_$eq
+  * merge
   * setValue
   * toString
+  * value
+  * value_$eq
 * org.apache.spark.AccumulableParam   0 constructor(s)
   * addAccumulator
   * addInPlace
   * zero
-* org.apache.spark.Accumulator  X 2 constructor(s)
+* org.apache.spark.Accumulator   **2 constructor(s)**
 
 * org.apache.spark.AccumulatorParam   0 constructor(s)
   * $init$
@@ -22,132 +22,123 @@ Classes/Files to implement, x indicates implemented
 * org.apache.spark.FutureAction   0 constructor(s)
   * $init$
   * cancel
+  * get
+  * isCancelled
+  * isCompleted
+  * jobIds
+  * onComplete
   * ready
   * result
-  * onComplete
-  * isCompleted
-  * isCancelled
   * value
-  * get
-  * jobIds
 * org.apache.spark.Partition   0 constructor(s)
   * $init$
-  * index
   * hashCode
+  * index
 * org.apache.spark.Partitioner   1 constructor(s)
-  * numPartitions
   * getPartition
+  * numPartitions
 * org.apache.spark.SimpleFutureAction   0 constructor(s)
   * cancel
+  * isCancelled
+  * isCompleted
+  * jobIds
+  * onComplete
   * ready
   * result
-  * onComplete
-  * isCompleted
-  * isCancelled
   * value
-  * jobIds
 * org.apache.spark.SparkConf   2 constructor(s)
-  * set
-  * setMaster
-  * setAppName
-  * setJarswithSeq
-  * setJarswithstring[]
-  * setExecutorEnv0
-  * setExecutorEnv1
-  * setExecutorEnv2
-  * setSparkHome
-  * setAll
-  * setIfMissing
-  * registerKryoClasses
-  * registerAvroSchemas
-  * getAvroSchema
-  * remove
+  * clone
+  * contains
   * get
-  * getwithDefaultValue
-  * getTimeAsSeconds
-  * getTimeAsSecondswithDefaultValue
-  * getTimeAsMs
-  * getTimeAsMswithDefaultValue
+  * getAkkaConf
+  * getAll
+  * getAppId
+  * getAvroSchema
+  * getBoolean
+  * getDouble
+  * getExecutorEnv
+  * getInt
+  * getLong
+  * getOption
   * getSizeAsBytes0
   * getSizeAsBytes1
   * getSizeAsBytes2
+  * getSizeAsGb
+  * getSizeAsGbwithDefaultValue
   * getSizeAsKb
   * getSizeAsKbwithDefaultValue
   * getSizeAsMb
   * getSizeAsMbwithDefaultValue
-  * getSizeAsGb
-  * getSizeAsGbwithDefaultValue
-  * getOption
-  * getAll
-  * getInt
-  * getLong
-  * getDouble
-  * getBoolean
-  * getExecutorEnv
-  * getAkkaConf
-  * getAppId
-  * contains
-  * clone
+  * getTimeAsMs
+  * getTimeAsMswithDefaultValue
+  * getTimeAsSeconds
+  * getTimeAsSecondswithDefaultValue
+  * getwithDefaultValue
+  * registerAvroSchemas
+  * registerKryoClasses
+  * remove
+  * set
+  * setAll
+  * setAppName
+  * setExecutorEnv0
+  * setExecutorEnv1
+  * setExecutorEnv2
+  * setIfMissing
+  * setJarswithSeq
+  * setJarswithstring[]
+  * setMaster
+  * setSparkHome
   * toDebugString
 * org.apache.spark.SparkContext   4 constructor(s)
-  * getConf
-  * jars
-  * files
-  * master
+  * accumulable
+  * accumulableCollection
+  * accumulablewithName
+  * accumulator
+  * accumulatorwithName
+  * addFile
+  * addFilewithRecursive
+  * addJar
   * appName
-  * isLocal
-  * statusTracker
-  * hadoopConfiguration
-  * applicationId
   * applicationAttemptId
-  * metricsSystem
-  * setLogLevel
-  * initLocalProperties
-  * setLocalProperty
-  * getLocalProperty
-  * setJobDescription
-  * setJobGroup
-  * clearJobGroup
-  * parallelize
-  * range
-  * makeRDDwithNumSlices
-  * makeRDD
-  * textFile
-  * wholeTextFiles
+  * applicationId
   * binaryFiles
   * binaryRecords
-  * hadoopRDD
+  * broadcast
+  * cancelAllJobs
+  * cancelJobGroup
+  * clearCallSite
+  * clearFiles
+  * clearJars
+  * clearJobGroup
+  * defaultMinPartitions
+  * defaultMinSplits
+  * defaultParallelism
+  * emptyRDD
+  * files
+  * getCheckpointDir
+  * getConf
+  * getExecutorMemoryStatus
+  * getLocalProperty
+  * getPersistentRDDs
+  * getSchedulingMode
+  * hadoopConfiguration
   * hadoopFile0
   * hadoopFile1
   * hadoopFile2
+  * hadoopRDD
+  * initLocalProperties
+  * isLocal
+  * jars
+  * makeRDD
+  * makeRDDwithNumSlices
+  * master
+  * metricsSystem
   * newAPIHadoopFile
   * newAPIHadoopFilewithFClass
   * newAPIHadoopRDD
-  * sequenceFile0
-  * sequenceFile1
-  * sequenceFile2
   * objectFile
-  * union
-  * unionwithRest
-  * emptyRDD
-  * accumulator
-  * accumulatorwithName
-  * accumulable
-  * accumulablewithName
-  * accumulableCollection
-  * broadcast
-  * addFile
-  * addFilewithRecursive
-  * version
-  * getExecutorMemoryStatus
-  * getPersistentRDDs
-  * getSchedulingMode
-  * clearFiles
-  * addJar
-  * clearJars
-  * stop
-  * setCallSite
-  * clearCallSite
+  * parallelize
+  * range
   * runJob0
   * runJob1
   * runJob2
@@ -158,96 +149,49 @@ Classes/Files to implement, x indicates implemented
   * runJob7
   * runJob8
   * runJob9
-  * submitJob
-  * cancelJobGroup
-  * cancelAllJobs
+  * sequenceFile0
+  * sequenceFile1
+  * sequenceFile2
+  * setCallSite
   * setCheckpointDir
-  * getCheckpointDir
-  * defaultParallelism
-  * defaultMinSplits
-  * defaultMinPartitions
+  * setJobDescription
+  * setJobGroup
+  * setLocalProperty
+  * setLogLevel
+  * statusTracker
+  * stop
+  * submitJob
+  * textFile
+  * union
+  * unionwithRest
+  * version
+  * wholeTextFiles
 * org.apache.spark.SparkStatusTracker   0 constructor(s)
-  * getJobIdsForGroup
-  * getActiveStageIds
   * getActiveJobIds
+  * getActiveStageIds
+  * getJobIdsForGroup
   * getJobInfo
   * getStageInfo
 * org.apache.spark.TaskContext   1 constructor(s)
-  * isCompleted
-  * isInterrupted
-  * runningLocally
-  * isRunningLocally
+  * addOnCompleteCallback
   * addTaskCompletionListenerwithTaskCompletionListener
   * addTaskCompletionListenerwithfunc
-  * addOnCompleteCallback
-  * stageId
-  * partitionId
-  * attemptNumber
   * attemptId
+  * attemptNumber
+  * isCompleted
+  * isInterrupted
+  * isRunningLocally
+  * partitionId
+  * runningLocally
+  * stageId
   * taskAttemptId
 * org.apache.spark.api.java.JavaPairRDD   1 constructor(s)
-  * wrapRDD
-  * cache
-  * persist
-  * unpersist
-  * unpersistwithBlocking
-  * distinct
-  * distinctwithNumPartitions
-  * filter
-  * coalesce
-  * coalescewithShuffle
-  * repartition
-  * sample
-  * samplewithSeed
-  * sampleByKeywithSeed
-  * sampleByKey
-  * sampleByKeyExactwithSeed
-  * sampleByKeyExact
-  * union
-  * intersection
-  * first
-  * combineByKey0
-  * combineByKey1
-  * combineByKey2
-  * reduceByKey0
-  * reduceByKeyLocally
-  * countByKey
-  * countByKeyApprox
-  * countByKeyApproxwithConfidence
   * aggregateByKey0
   * aggregateByKey1
   * aggregateByKey2
-  * foldByKey0
-  * foldByKey1
-  * foldByKey2
-  * reduceByKey1
-  * groupByKey0
-  * groupByKey1
-  * subtract0
-  * subtract1
-  * subtract2
-  * subtractByKey0
-  * subtractByKey1
-  * subtractByKey2
-  * partitionBy
-  * join0
-  * leftOuterJoin0
-  * rightOuterJoin0
-  * fullOuterJoin0
-  * combineByKey3
-  * reduceByKey2
-  * groupByKey2
-  * join1
-  * join2
-  * leftOuterJoin1
-  * leftOuterJoin2
-  * rightOuterJoin1
-  * rightOuterJoin2
-  * fullOuterJoin1
-  * fullOuterJoin2
-  * collectAsMap
-  * mapValues
-  * flatMapValues
+  * cache
+  * coalesce
+  * coalescewithShuffle
   * cogroup0
   * cogroup1
   * cogroup2
@@ -257,251 +201,307 @@ Classes/Files to implement, x indicates implemented
   * cogroup6
   * cogroup7
   * cogroup8
+  * collectAsMap
+  * combineByKey0
+  * combineByKey1
+  * combineByKey2
+  * combineByKey3
+  * countApproxDistinctByKey0
+  * countApproxDistinctByKey1
+  * countApproxDistinctByKey2
+  * countByKey
+  * countByKeyApprox
+  * countByKeyApproxwithConfidence
+  * distinct
+  * distinctwithNumPartitions
+  * filter
+  * first
+  * flatMapValues
+  * foldByKey0
+  * foldByKey1
+  * foldByKey2
+  * fullOuterJoin0
+  * fullOuterJoin1
+  * fullOuterJoin2
+  * groupByKey0
+  * groupByKey1
+  * groupByKey2
   * groupWith0
   * groupWith1
   * groupWith2
+  * intersection
+  * join0
+  * join1
+  * join2
+  * keys
+  * leftOuterJoin0
+  * leftOuterJoin1
+  * leftOuterJoin2
   * lookup
+  * mapValues
+  * partitionBy
+  * persist
+  * reduceByKey0
+  * reduceByKey1
+  * reduceByKey2
+  * reduceByKeyLocally
+  * repartition
+  * repartitionAndSortWithinPartitions
+  * repartitionAndSortWithinPartitionswithComp
+  * rightOuterJoin0
+  * rightOuterJoin1
+  * rightOuterJoin2
+  * sample
+  * sampleByKey
+  * sampleByKeyExact
+  * sampleByKeyExactwithSeed
+  * sampleByKeywithSeed
+  * samplewithSeed
+  * saveAsHadoopDataset
   * saveAsHadoopFile0
   * saveAsHadoopFile1
   * saveAsHadoopFile2
-  * saveAsNewAPIHadoopFilewithConf
   * saveAsNewAPIHadoopDataset
   * saveAsNewAPIHadoopFile
-  * saveAsHadoopDataset
-  * repartitionAndSortWithinPartitions
-  * repartitionAndSortWithinPartitionswithComp
+  * saveAsNewAPIHadoopFilewithConf
+  * setName
   * sortByKey0
   * sortByKey1
   * sortByKey2
   * sortByKey3
   * sortByKey4
   * sortByKey5
-  * keys
-  * values
-  * countApproxDistinctByKey0
-  * countApproxDistinctByKey1
-  * countApproxDistinctByKey2
-  * setName
-* org.apache.spark.api.java.JavaRDD   1 constructor(s)
-  * wrapRDD
-  * cache
-  * persist
+  * subtract0
+  * subtract1
+  * subtract2
+  * subtractByKey0
+  * subtractByKey1
+  * subtractByKey2
+  * union
   * unpersist
   * unpersistwithBlocking
+  * values
+  * wrapRDD
+* org.apache.spark.api.java.JavaRDD   1 constructor(s)
+  * cache
+  * coalesce
+  * coalescewithShuffle
   * distinct
   * distinctwithNumPartitions
   * filter
-  * coalesce
-  * coalescewithShuffle
+  * intersection
+  * persist
+  * randomSplit
+  * randomSplitwithSeed
   * repartition
   * sample
   * samplewithSeed
-  * randomSplit
-  * randomSplitwithSeed
-  * union
-  * intersection
+  * setName
+  * sortBy
   * subtract0
   * subtract1
   * subtract2
   * toString
-  * setName
-  * sortBy
+  * union
+  * unpersist
+  * unpersistwithBlocking
+  * wrapRDD
 * org.apache.spark.api.java.JavaSparkContext   8 constructor(s)
-  * statusTracker
-  * isLocal
-  * sparkUser
-  * master
-  * appName
-  * jars
-  * startTime
-  * version
-  * defaultParallelism
-  * defaultMinPartitions
-  * parallelizewithNumSlices
-  * emptyRDD
-  * parallelize
-  * parallelizePairswithNumSlices
-  * parallelizePairs
-  * parallelizeDoubleswithNumSlices
-  * parallelizeDoubles
-  * textFile
-  * textFilewithMinPartitions
-  * wholeTextFileswithMinPartitions
-  * wholeTextFiles
-  * binaryFileswithMinPartitions
-  * binaryFiles
-  * binaryRecords
-  * sequenceFilewithMinPartitions
-  * sequenceFile
-  * objectFilewithMinPartitions
-  * objectFile
-  * hadoopRDDwithMinPartitions
-  * hadoopRDD
-  * hadoopFilewithMinPartitions
-  * hadoopFile
-  * newAPIHadoopFile
-  * newAPIHadoopRDD
-  * union0
-  * union1
-  * union2
-  * intAccumulator
-  * intAccumulatorwithName
-  * doubleAccumulator
-  * doubleAccumulatorwithName
+  * accumulable
+  * accumulablewithParam
   * accumulator0
   * accumulator1
   * accumulator2
   * accumulator3
   * accumulator4
   * accumulator5
-  * accumulable
-  * accumulablewithParam
-  * broadcast
-  * stop
-  * close
-  * getSparkHome
   * addFile
   * addJar
-  * clearJars
+  * appName
+  * binaryFiles
+  * binaryFileswithMinPartitions
+  * binaryRecords
+  * broadcast
+  * cancelAllJobs
+  * cancelJobGroup
+  * clearCallSite
   * clearFiles
-  * hadoopConfiguration
-  * setCheckpointDir
+  * clearJars
+  * clearJobGroup
+  * close
+  * defaultMinPartitions
+  * defaultParallelism
+  * doubleAccumulator
+  * doubleAccumulatorwithName
+  * emptyRDD
   * getCheckpointDir
   * getConf
-  * setCallSite
-  * clearCallSite
-  * setLocalProperty
   * getLocalProperty
-  * setLogLevel
-  * setJobGroupwithInterruptOnCancel
+  * getSparkHome
+  * hadoopConfiguration
+  * hadoopFile
+  * hadoopFilewithMinPartitions
+  * hadoopRDD
+  * hadoopRDDwithMinPartitions
+  * intAccumulator
+  * intAccumulatorwithName
+  * isLocal
+  * jars
+  * master
+  * newAPIHadoopFile
+  * newAPIHadoopRDD
+  * objectFile
+  * objectFilewithMinPartitions
+  * parallelize
+  * parallelizeDoubles
+  * parallelizeDoubleswithNumSlices
+  * parallelizePairs
+  * parallelizePairswithNumSlices
+  * parallelizewithNumSlices
+  * sequenceFile
+  * sequenceFilewithMinPartitions
+  * setCallSite
+  * setCheckpointDir
   * setJobGroup
-  * clearJobGroup
-  * cancelJobGroup
-  * cancelAllJobs
+  * setJobGroupwithInterruptOnCancel
+  * setLocalProperty
+  * setLogLevel
+  * sparkUser
+  * startTime
+  * statusTracker
+  * stop
+  * textFile
+  * textFilewithMinPartitions
+  * union0
+  * union1
+  * union2
+  * version
+  * wholeTextFiles
+  * wholeTextFileswithMinPartitions
 * org.apache.spark.api.java.JavaSparkStatusTracker   0 constructor(s)
-  * getJobIdsForGroup
-  * getActiveStageIds
   * getActiveJobIds
+  * getActiveStageIds
+  * getJobIdsForGroup
   * getJobInfo
   * getStageInfo
 * org.apache.spark.broadcast.Broadcast   1 constructor(s)
-  * value
-  * unpersist
-  * unpersistwithBlocking
   * destroy
   * toString
+  * unpersist
+  * unpersistwithBlocking
+  * value
 * org.apache.spark.ml.Pipeline   2 constructor(s)
-  * setStages
-  * getStages
-  * validateParams
-  * fit
   * copy
+  * fit
+  * getStages
+  * setStages
   * transformSchema
-* org.apache.spark.ml.PipelineModel   0 constructor(s)
   * validateParams
+* org.apache.spark.ml.PipelineModel   0 constructor(s)
+  * copy
   * transform
   * transformSchema
-  * copy
+  * validateParams
 * org.apache.spark.ml.classification.LogisticRegression   2 constructor(s)
-  * setRegParam
+  * copy
+  * getThreshold
+  * getThresholds
   * setElasticNetParam
-  * setMaxIter
-  * setTol
   * setFitIntercept
+  * setMaxIter
+  * setRegParam
   * setStandardization
   * setThreshold
-  * getThreshold
   * setThresholds
-  * getThresholds
-  * copy
+  * setTol
 * org.apache.spark.ml.evaluation.BinaryClassificationEvaluator   2 constructor(s)
+  * copy
+  * evaluate
   * getMetricName
+  * isLargerBetter
+  * setLabelCol
   * setMetricName
   * setRawPredictionCol
-  * setLabelCol
-  * evaluate
-  * isLargerBetter
-  * copy
 * org.apache.spark.ml.feature.CountVectorizer   2 constructor(s)
+  * copy
+  * fit
   * setInputCol
-  * setOutputCol
-  * setVocabSize
   * setMinDF
   * setMinTF
-  * fit
-  * transformSchema
-  * copy
-* org.apache.spark.ml.feature.CountVectorizerModel   2 constructor(s)
-  * setInputCol
   * setOutputCol
+  * setVocabSize
+  * transformSchema
+* org.apache.spark.ml.feature.CountVectorizerModel   2 constructor(s)
+  * copy
+  * setInputCol
   * setMinTF
+  * setOutputCol
   * transform
   * transformSchema
-  * copy
 * org.apache.spark.ml.feature.Tokenizer   2 constructor(s)
   * copy
 * org.apache.spark.ml.param.ParamMap   1 constructor(s)
-  * putwithValue
-  * put
-  * get
-  * getOrElse
-  * apply
-  * contains
-  * remove
-  * filter
-  * copy
-  * toString
   * $plus$plus
   * $plus$plus$eq
-  * toSeq
+  * apply
+  * contains
+  * copy
+  * filter
+  * get
+  * getOrElse
+  * put
+  * putwithValue
+  * remove
   * size
+  * toSeq
+  * toString
 * org.apache.spark.ml.tuning.CrossValidator   2 constructor(s)
+  * copy
+  * fit
   * setEstimator
   * setEstimatorParamMaps
   * setEvaluator
   * setNumFolds
-  * fit
   * transformSchema
   * validateParams
-  * copy
 * org.apache.spark.ml.tuning.CrossValidatorModel   0 constructor(s)
-  * validateParams
+  * copy
   * transform
   * transformSchema
-  * copy
+  * validateParams
 * org.apache.spark.ml.tuning.ParamGridBuilder   1 constructor(s)
-  * baseOnwithParamMap
-  * baseOnwith<repeated>
   * addGrid0
   * addGrid1
   * addGrid2
   * addGrid3
   * addGrid4
   * addGrid5
+  * baseOnwith<repeated>
+  * baseOnwithParamMap
   * build
 * org.apache.spark.mllib.clustering.KMeans   1 constructor(s)
-  * getK
-  * setK
-  * getMaxIterations
-  * setMaxIterations
-  * getInitializationMode
-  * setInitializationMode
-  * getRuns
-  * setRuns
-  * getInitializationSteps
-  * setInitializationSteps
   * getEpsilon
-  * setEpsilon
+  * getInitializationMode
+  * getInitializationSteps
+  * getK
+  * getMaxIterations
+  * getRuns
   * getSeed
-  * setSeed
-  * setInitialModel
   * run
+  * setEpsilon
+  * setInitialModel
+  * setInitializationMode
+  * setInitializationSteps
+  * setK
+  * setMaxIterations
+  * setRuns
+  * setSeed
 * org.apache.spark.mllib.clustering.KMeansModel   2 constructor(s)
+  * computeCost
   * k
   * predict0
   * predict1
   * predict2
-  * computeCost
   * save
 * org.apache.spark.mllib.feature.HashingTF   2 constructor(s)
   * indexOf
@@ -510,67 +510,67 @@ Classes/Files to implement, x indicates implemented
   * transform2
   * transform3
 * org.apache.spark.mllib.feature.IDF   2 constructor(s)
-  * fitwithRDD
   * fitwithJavaRDD
+  * fitwithRDD
 * org.apache.spark.mllib.feature.IDFModel   0 constructor(s)
   * transform0
   * transform1
   * transform2
 * org.apache.spark.mllib.feature.Word2Vec   1 constructor(s)
-  * setVectorSize
-  * setLearningRate
-  * setNumPartitions
-  * setNumIterations
-  * setSeed
-  * setMinCount
-  * fitwithRDD
   * fitwithJavaRDD
+  * fitwithRDD
+  * setLearningRate
+  * setMinCount
+  * setNumIterations
+  * setNumPartitions
+  * setSeed
+  * setVectorSize
 * org.apache.spark.mllib.feature.Word2VecModel   1 constructor(s)
-  * save
-  * transform
   * findSynonymswithnumber
   * getVectors
+  * save
+  * transform
 * org.apache.spark.mllib.fpm.FPGrowth   1 constructor(s)
+  * runwithJavaRDD
+  * runwithRDD
   * setMinSupport
   * setNumPartitions
-  * runwithRDD
-  * runwithJavaRDD
 * org.apache.spark.mllib.fpm.FPGrowthModel   1 constructor(s)
   * generateAssociationRules
-* org.apache.spark.mllib.linalg.DenseVector   1 constructor(s)
-  * size
-  * toString
-  * toArray
+* org.apache.spark.mllib.linalg.DenseVector   **1 constructor(s)**
   * apply
+  * argmax
   * copy
   * hashCode
   * numActives
   * numNonzeros
-  * toSparse
-  * argmax
-* org.apache.spark.mllib.linalg.SparseVector   1 constructor(s)
-  * toString
-  * toArray
-  * copy
-  * hashCode
-  * numActives
-  * numNonzeros
-  * toSparse
-  * argmax
-* org.apache.spark.mllib.linalg.Vector   0 constructor(s)
-  * $init$
   * size
+  * **toArray**
+  * toSparse
+  * toString
+* org.apache.spark.mllib.linalg.SparseVector   1 constructor(s)
+  * argmax
+  * copy
+  * hashCode
+  * numActives
+  * numNonzeros
   * toArray
+  * toSparse
+  * toString
+* org.apache.spark.mllib.linalg.Vector   **0 constructor(s)**
+  * $init$
+  * apply
+  * argmax
+  * compressed
+  * copy
   * equals
   * hashCode
-  * apply
-  * copy
   * numActives
   * numNonzeros
-  * toSparse
+  * size
+  * **toArray**
   * toDense
-  * compressed
-  * argmax
+  * toSparse
 * org.apache.spark.mllib.recommendation.ALS_static   1 constructor(s)
   * train0
   * train1
@@ -585,10 +585,10 @@ Classes/Files to implement, x indicates implemented
   * predict1
   * predict2
   * recommendProducts
-  * recommendUsers
-  * save
   * recommendProductsForUsers
+  * recommendUsers
   * recommendUsersForProducts
+  * save
 * org.apache.spark.mllib.tree.DecisionTree_static   1 constructor(s)
   * train0
   * train1
@@ -597,73 +597,112 @@ Classes/Files to implement, x indicates implemented
   * trainClassifierwithnumber
   * trainRegressorwithnumber
 * org.apache.spark.mllib.tree.configuration.Strategy   2 constructor(s)
+  * copy
   * isMulticlassClassification
   * isMulticlassWithCategoricalFeatures
   * setAlgo
   * setCategoricalFeaturesInfo
-  * copy
 * org.apache.spark.mllib.tree.impurity.Impurity   0 constructor(s)
 
 * org.apache.spark.mllib.tree.model.DecisionTreeModel   1 constructor(s)
+  * depth
+  * numNodes
   * predict0
   * predict1
   * predict2
-  * numNodes
-  * depth
-  * toString
-  * toDebugString
   * save
+  * toDebugString
+  * toString
 * org.apache.spark.partial.PartialResult   1 constructor(s)
+  * getFinalValue
   * initialValue
   * isInitialValueFinal
-  * getFinalValue
+  * map
   * onComplete
   * onFail
-  * map
   * toString
 * org.apache.spark.rdd.RDD   2 constructor(s)
-  * sparkContext
-  * setName
-  * persistwithNewLevel
-  * persist
-  * cache
-  * unpersist
-  * getStorageLevel
-  * dependencies
-  * partitions
-  * preferredLocations
-  * iterator
-  * map
-  * flatMap
-  * filter
-  * distinctwithNumPartitions
-  * distinct
-  * repartition
-  * coalesce
-  * sample
-  * randomSplit
-  * takeSample
-  * union
   * $plus$plus
-  * sortBy
-  * intersection0
-  * intersection1
-  * intersection2
-  * glom
+  * aggregate
+  * cache
   * cartesian
+  * checkpoint
+  * coalesce
+  * collect
+  * collectwithF
+  * context
+  * count
+  * countApprox
+  * countApproxDistinct
+  * countApproxDistinctwithSp
+  * countByValue
+  * countByValueApprox
+  * dependencies
+  * distinct
+  * distinctwithNumPartitions
+  * filter
+  * filterWith
+  * first
+  * flatMap
+  * flatMapWith
+  * fold
+  * foreach
+  * foreachPartition
+  * foreachWith
+  * getCheckpointFile
+  * getStorageLevel
+  * glom
   * groupBy0
   * groupBy1
   * groupBy2
-  * pipe0
-  * pipe1
-  * pipe2
+  * intersection0
+  * intersection1
+  * intersection2
+  * isCheckpointed
+  * isEmpty
+  * iterator
+  * keyBy
+  * localCheckpoint
+  * map
   * mapPartitions
   * mapPartitionsWithIndex
   * mapPartitionsWithSplit
   * mapWith
-  * flatMapWith
-  * foreachWith
-  * filterWith
+  * max
+  * min
+  * partitions
+  * persist
+  * persistwithNewLevel
+  * pipe0
+  * pipe1
+  * pipe2
+  * preferredLocations
+  * randomSplit
+  * reduce
+  * repartition
+  * sample
+  * saveAsObjectFile
+  * saveAsTextFile
+  * saveAsTextFilewithCodec
+  * setName
+  * sortBy
+  * sparkContext
+  * subtract0
+  * subtract1
+  * subtract2
+  * take
+  * takeOrdered
+  * takeSample
+  * toArray
+  * toDebugString
+  * toJavaRDD
+  * toLocalIterator
+  * toString
+  * top
+  * treeAggregate
+  * treeReduce
+  * union
+  * unpersist
   * zip
   * zipPartitions0
   * zipPartitions1
@@ -671,207 +710,168 @@ Classes/Files to implement, x indicates implemented
   * zipPartitions3
   * zipPartitions4
   * zipPartitions5
-  * foreach
-  * foreachPartition
-  * collect
-  * toLocalIterator
-  * toArray
-  * collectwithF
-  * subtract0
-  * subtract1
-  * subtract2
-  * reduce
-  * treeReduce
-  * fold
-  * aggregate
-  * treeAggregate
-  * count
-  * countApprox
-  * countByValue
-  * countByValueApprox
-  * countApproxDistinctwithSp
-  * countApproxDistinct
   * zipWithIndex
   * zipWithUniqueId
-  * take
-  * first
-  * top
-  * takeOrdered
-  * max
-  * min
-  * isEmpty
-  * saveAsTextFile
-  * saveAsTextFilewithCodec
-  * saveAsObjectFile
-  * keyBy
-  * checkpoint
-  * localCheckpoint
-  * isCheckpointed
-  * getCheckpointFile
-  * context
-  * toDebugString
-  * toString
-  * toJavaRDD
 * org.apache.spark.sql.Column   2 constructor(s)
-  * toString
-  * equals
-  * hashCode
-  * apply
-  * unary_$minus
-  * unary_$bang
-  * $eq$eq$eq
-  * equalTo
-  * $bang$eq$eq
-  * notEqual
-  * $greater
-  * gt
-  * $less
-  * lt
-  * $less$eq
-  * leq
-  * $greater$eq
-  * geq
-  * $less$eq$greater
-  * eqNullSafe
-  * when
-  * otherwise
-  * between X
-  * isNaN
-  * isNull
-  * isNotNull
-  * $bar$bar
-  * or
   * $amp$amp
-  * and X
-  * $plus
-  * plus
-  * $minus
-  * minus
-  * $times
-  * multiply
+  * $bang$eq$eq
+  * $bar$bar
   * $div
-  * divide
+  * $eq$eq$eq
+  * $greater
+  * $greater$eq
+  * $less
+  * $less$eq
+  * $less$eq$greater
+  * $minus
   * $percent
-  * mod
-  * in
-  * isin
-  * like
-  * rlike
-  * getItem
-  * getField
-  * substrwithColumn
-  * substrwithnumber
-  * contains X
-  * startsWithwithColumn
-  * startsWithwithstring
-  * endsWithwithColumn
-  * endsWithwithstring
-  * alias X
-  * as0 X
-  * as1 X
+  * $plus
+  * $times
+  * alias
+  * and
+  * apply
+  * as0
+  * as1
   * as2
   * as3
   * as4
+  * asc
+  * between
+  * bitwiseAND
+  * bitwiseOR
+  * bitwiseXOR
   * castwithDataType
-  * castwithstring X
-  * desc X
-  * asc X
+  * castwithstring
+  * contains
+  * desc
+  * divide
+  * endsWithwithColumn
+  * endsWithwithstring
+  * eqNullSafe
+  * equalTo
+  * equals
   * explain
-  * bitwiseOR X
-  * bitwiseAND X
-  * bitwiseXOR X
+  * geq
+  * getField
+  * getItem
+  * gt
+  * hashCode
+  * in
+  * isNaN
+  * isNotNull
+  * isNull
+  * isin
+  * leq
+  * like
+  * lt
+  * minus
+  * mod
+  * multiply
+  * notEqual
+  * or
+  * otherwise
   * over
-* org.apache.spark.sql.DataFrame   1 constructor(s)
+  * plus
+  * rlike
+  * startsWithwithColumn
+  * startsWithwithstring
+  * substrwithColumn
+  * substrwithnumber
   * toString
-  * toDF
-  * toDFwithColNames
-  * schema
+  * unary_$bang
+  * unary_$minus
+  * when
+* org.apache.spark.sql.DataFrame   1 constructor(s)
+  * agg0
+  * agg1
+  * agg2
+  * agg3
+  * apply
+  * aswithSymbol
+  * aswithstring
+  * cache
+  * coalesce
+  * col
+  * collect
+  * collectAsList
+  * columns
+  * count
+  * cube
+  * cubewithCols
+  * describe
+  * distinct
+  * dropDuplicates0
+  * dropDuplicates1
+  * dropDuplicates2
+  * dropwithColumn
+  * dropwithstring
   * dtypes
-  * columns X
-  * printSchema
-  * explainwithExtended
+  * except
   * explain
+  * explainwithExtended
+  * explode
+  * explodewithOutputColumn
+  * filterwithColumn
+  * filterwithstring
+  * first
+  * flatMap
+  * foreach
+  * foreachPartition
+  * groupBy
+  * groupBywithCols
+  * head
+  * headwithN
+  * inputFiles
+  * intersect
   * isLocal
-  * show0 X
-  * show1
-  * show2
-  * show3
-  * na
-  * stat
+  * javaRDD
   * join0
   * join1
   * join2
   * join3
   * join4
-  * sortwithSortCols
-  * sort
-  * orderBywithSortCols
-  * orderBy
-  * apply
-  * col X
-  * aswithstring
-  * aswithSymbol
-  * select X
-  * selectwithCols
-  * selectExpr
-  * filterwithColumn X
-  * filterwithstring X
-  * wherewithColumn
-  * wherewithstring X
-  * groupBy X
-  * rollup
-  * cube
-  * groupBywithCols X
-  * rollupwithCols
-  * cubewithCols
-  * agg0
-  * agg1
-  * agg2
-  * agg3
   * limit
-  * unionAll
-  * intersect
-  * except
-  * samplewithSeed
-  * sample
-  * randomSplitwithSeed
+  * map
+  * mapPartitions
+  * na
+  * orderBy
+  * orderBywithSortCols
+  * persist
+  * persistwithNewLevel
+  * printSchema
   * randomSplit
-  * explode
-  * explodewithOutputColumn
+  * randomSplitwithSeed
+  * registerTempTable
+  * repartition
+  * rollup
+  * rollupwithCols
+  * sample
+  * samplewithSeed
+  * schema
+  * select
+  * selectExpr
+  * selectwithCols
+  * show0
+  * show1
+  * show2
+  * show3
+  * sort
+  * sortwithSortCols
+  * stat
+  * take
+  * toDF
+  * toDFwithColNames
+  * toJSON
+  * toJavaRDD
+  * toString
+  * unionAll
+  * unpersist
+  * unpersistwithBlocking
+  * wherewithColumn
+  * wherewithstring
   * withColumn
   * withColumnRenamed
-  * dropwithstring
-  * dropwithColumn
-  * dropDuplicates0
-  * dropDuplicates1
-  * dropDuplicates2
-  * describe
-  * headwithN
-  * head X
-  * first
-  * map
-  * flatMap X
-  * mapPartitions
-  * foreach
-  * foreachPartition
-  * take X
-  * collect
-  * collectAsList
-  * count X
-  * repartition
-  * coalesce
-  * distinct
-  * persist
-  * cache X
-  * persistwithNewLevel
-  * unpersistwithBlocking
-  * unpersist
-  * toJavaRDD
-  * javaRDD
-  * registerTempTable X
-  * write X
-  * toJSON X
-  * inputFiles
+  * write
 * org.apache.spark.sql.DataFrameNaFunctions   0 constructor(s)
   * drop0
   * drop1
@@ -896,24 +896,24 @@ Classes/Files to implement, x indicates implemented
   * replace3
 * org.apache.spark.sql.DataFrameReader   0 constructor(s)
   * format
-  * schema
-  * option
-  * optionswithMap
-  * loadwithPath
-  * load
   * jdbc0
   * jdbc1
   * jdbc2
   * json0
   * json1
   * json2
-  * parquet
+  * load
+  * loadwithPath
+  * option
+  * optionswithMap
   * orc
+  * parquet
+  * schema
   * table
 * org.apache.spark.sql.DataFrameStatFunctions   0 constructor(s)
-  * cov
-  * corrwithMethod
   * corr
+  * corrwithMethod
+  * cov
   * crosstab
   * freqItems0
   * freqItems1
@@ -921,47 +921,39 @@ Classes/Files to implement, x indicates implemented
   * freqItems3
   * sampleBywithnumber
 * org.apache.spark.sql.DataFrameWriter   0 constructor(s)
-  * modewithSaveMode
-  * modewithstring  X
   * format
-  * option
-  * optionswithMap
-  * partitionBy
-  * savewithPath
-  * save
   * insertInto
-  * saveAsTable X
   * jdbc
   * json
-  * parquet
+  * modewithSaveMode
+  * modewithstring
+  * option
+  * optionswithMap
   * orc
+  * parquet
+  * partitionBy
+  * save
+  * saveAsTable
+  * savewithPath
 * org.apache.spark.sql.GroupedData   0 constructor(s)
-  * agg0 
+  * agg0
   * agg1
   * agg2
   * agg3
-  * count X
-  * mean X
-  * max X
-  * avg X
-  * min X
-  * sum X
+  * avg
+  * count
+  * max
+  * mean
+  * min
+  * sum
 * org.apache.spark.sql.SQLContext   2 constructor(s)
-  * setConf
-  * setConfwithValue
-  * getConf
-  * getConfwithDefaultValue
-  * getAllConfs
-  * isCached
+  * baseRelationToDataFrame
   * cacheTable
-  * uncacheTable
   * clearCache
   * createDataFrame0
   * createDataFrame1
-  * baseRelationToDataFrame
   * createDataFrame2
   * createDataFrame3
-  * read
   * createExternalTable0
   * createExternalTable1
   * createExternalTable2
@@ -969,131 +961,148 @@ Classes/Files to implement, x indicates implemented
   * createExternalTable4
   * createExternalTable5
   * dropTempTable
+  * getAllConfs
+  * getConf
+  * getConfwithDefaultValue
+  * isCached
   * range0
   * range1
   * range2
+  * read
+  * setConf
+  * setConfwithValue
   * sql
   * table
-  * tables
-  * tableswithDatabaseName
   * tableNames
   * tableNameswithDatabaseName
+  * tables
+  * tableswithDatabaseName
+  * uncacheTable
 * org.apache.spark.sql.expressions.WindowSpec   0 constructor(s)
-  * partitionBywithColNames
-  * partitionBy
-  * orderBywithColNames
   * orderBy
-  * rowsBetween
+  * orderBywithColNames
+  * partitionBy
+  * partitionBywithColNames
   * rangeBetween
+  * rowsBetween
 * org.apache.spark.streaming.Duration   1 constructor(s)
-  * $less
-  * $less$eq
+  * $div
   * $greater
   * $greater$eq
-  * $plus
+  * $less
+  * $less$eq
   * $minus
+  * $plus
   * $times
-  * $div
-  * less
-  * lessEq
+  * div
   * greater
   * greaterEq
-  * plus
-  * minus
-  * times
-  * div
   * isMultipleOf
-  * min
-  * max
   * isZero
-  * toString
-  * toFormattedString
+  * less
+  * lessEq
+  * max
   * milliseconds
+  * min
+  * minus
+  * plus
   * prettyPrint
+  * times
+  * toFormattedString
+  * toString
 * org.apache.spark.streaming.StreamingContext   6 constructor(s)
-  * sparkContext
-  * remember
-  * checkpoint
-  * receiverStream
   * actorStream
-  * socketTextStream
-  * socketStream
-  * rawSocketStream
+  * addStreamingListener
+  * awaitTermination
+  * awaitTerminationOrTimeout
+  * binaryRecordsStream
+  * checkpoint
   * fileStream0
   * fileStream1
   * fileStream2
-  * textFileStream
-  * binaryRecordsStream
   * queueStream
   * queueStreamwithDefaultRDD
-  * union
-  * transform
-  * addStreamingListener
+  * rawSocketStream
+  * receiverStream
+  * remember
+  * socketStream
+  * socketTextStream
+  * sparkContext
   * start
-  * awaitTermination
-  * awaitTerminationOrTimeout
   * stop
   * stopwithStopGracefully
+  * textFileStream
+  * transform
+  * union
 * org.apache.spark.streaming.Time   1 constructor(s)
-  * milliseconds
-  * $less
-  * $less$eq
   * $greater
   * $greater$eq
-  * $plus
-  * $minuswithTime
+  * $less
+  * $less$eq
   * $minuswithDuration
-  * less
-  * lessEq
-  * greater
-  * greaterEq
-  * plus
-  * minuswithTime
-  * minuswithDuration
+  * $minuswithTime
+  * $plus
   * floor
   * floorwithZeroTime
+  * greater
+  * greaterEq
   * isMultipleOf
-  * min
+  * less
+  * lessEq
   * max
-  * until
+  * milliseconds
+  * min
+  * minuswithDuration
+  * minuswithTime
+  * plus
   * to
   * toString
+  * until
 * org.apache.spark.streaming.api.java.JavaDStream   1 constructor(s)
-  * wrapRDD
-  * filter
   * cache
+  * compute
+  * filter
   * persist
   * persistwithStorageLevel
-  * compute
+  * repartition
+  * union
   * window
   * windowwithSlideDuration
-  * union
-  * repartition
+  * wrapRDD
 * org.apache.spark.streaming.api.java.JavaInputDStream   1 constructor(s)
 
 * org.apache.spark.streaming.api.java.JavaPairDStream   1 constructor(s)
-  * wrapRDD
-  * filter
   * cache
-  * persist
-  * persistwithStorageLevel
-  * repartition
+  * cogroup0
+  * cogroup1
+  * cogroup2
+  * combineByKey
+  * combineByKeywithMapSideCombine
   * compute
-  * window
-  * windowwithSlideDuration
-  * union
+  * filter
+  * flatMapValues
+  * fullOuterJoin0
+  * fullOuterJoin1
+  * fullOuterJoin2
   * groupByKey0
   * groupByKey1
   * groupByKey2
-  * reduceByKey0
-  * reduceByKey1
-  * reduceByKey2
-  * combineByKey
-  * combineByKeywithMapSideCombine
   * groupByKeyAndWindow0
   * groupByKeyAndWindow1
   * groupByKeyAndWindow2
   * groupByKeyAndWindow3
+  * join0
+  * join1
+  * join2
+  * leftOuterJoin0
+  * leftOuterJoin1
+  * leftOuterJoin2
+  * mapValues
+  * persist
+  * persistwithStorageLevel
+  * reduceByKey0
+  * reduceByKey1
+  * reduceByKey2
   * reduceByKeyAndWindow0
   * reduceByKeyAndWindow1
   * reduceByKeyAndWindow2
@@ -1101,27 +1110,10 @@ Classes/Files to implement, x indicates implemented
   * reduceByKeyAndWindow4
   * reduceByKeyAndWindow5
   * reduceByKeyAndWindow6
-  * updateStateByKey0
-  * updateStateByKey1
-  * updateStateByKey2
-  * updateStateByKey3
-  * mapValues
-  * flatMapValues
-  * cogroup0
-  * cogroup1
-  * cogroup2
-  * join0
-  * join1
-  * join2
-  * leftOuterJoin0
-  * leftOuterJoin1
-  * leftOuterJoin2
+  * repartition
   * rightOuterJoin0
   * rightOuterJoin1
   * rightOuterJoin2
-  * fullOuterJoin0
-  * fullOuterJoin1
-  * fullOuterJoin2
   * saveAsHadoopFiles0
   * saveAsHadoopFiles1
   * saveAsHadoopFiles2
@@ -1129,83 +1121,91 @@ Classes/Files to implement, x indicates implemented
   * saveAsNewAPIHadoopFiles1
   * saveAsNewAPIHadoopFiles2
   * toJavaDStream
+  * union
+  * updateStateByKey0
+  * updateStateByKey1
+  * updateStateByKey2
+  * updateStateByKey3
+  * window
+  * windowwithSlideDuration
+  * wrapRDD
 * org.apache.spark.streaming.api.java.JavaPairInputDStream   1 constructor(s)
 
 * org.apache.spark.streaming.api.java.JavaReceiverInputDStream   1 constructor(s)
 
 * org.apache.spark.streaming.api.java.JavaStreamingContext   9 constructor(s)
-  * socketTextStreamwithStorageLevel
-  * socketTextStream
-  * socketStream
-  * textFileStream
-  * binaryRecordsStream
-  * rawSocketStreamwithStorageLevel
-  * rawSocketStream
-  * fileStream0
-  * fileStream1
-  * fileStream2
   * actorStream0
   * actorStream1
   * actorStream2
+  * addStreamingListener
+  * awaitTermination
+  * awaitTerminationOrTimeout
+  * binaryRecordsStream
+  * checkpoint
+  * close
+  * fileStream0
+  * fileStream1
+  * fileStream2
   * queueStream0
   * queueStream1
   * queueStream2
+  * rawSocketStream
+  * rawSocketStreamwithStorageLevel
   * receiverStream
-  * unionwithJList
-  * transform
-  * transformToPair
-  * checkpoint
   * remember
-  * addStreamingListener
+  * socketStream
+  * socketTextStream
+  * socketTextStreamwithStorageLevel
   * start
-  * awaitTermination
-  * awaitTerminationOrTimeout
   * stop0
   * stop1
   * stop2
-  * close
+  * textFileStream
+  * transform
+  * transformToPair
+  * unionwithJList
 * org.apache.spark.streaming.dstream.DStream   1 constructor(s)
-  * slideDuration
-  * dependencies
-  * compute
-  * context
-  * persistwithLevel
-  * persist
   * cache
   * checkpoint
-  * map
-  * flatMap
-  * filter
-  * glom
-  * repartition
-  * mapPartitions
-  * reduce
+  * compute
+  * context
   * count
   * countByValue
+  * countByValueAndWindow
+  * countByWindow
+  * dependencies
+  * filter
+  * flatMap
   * foreachRDDwithfunc
-  * transformwithfunc
-  * transformWithwithfunc
+  * glom
+  * map
+  * mapPartitions
+  * persist
+  * persistwithLevel
   * print
   * printwithNum
-  * window
-  * windowwithSlideDuration
+  * reduce
   * reduceByWindow
   * reduceByWindowwithSlideDuration
-  * countByWindow
-  * countByValueAndWindow
-  * union
-  * slice
-  * slicewithToTime
+  * repartition
   * saveAsObjectFiles
   * saveAsTextFiles
+  * slice
+  * slicewithToTime
+  * slideDuration
+  * transformWithwithfunc
+  * transformwithfunc
+  * union
+  * window
+  * windowwithSlideDuration
 * org.apache.spark.streaming.dstream.InputDStream   1 constructor(s)
   * dependencies
   * slideDuration
   * start
   * stop
 * org.apache.spark.streaming.dstream.ReceiverInputDStream   1 constructor(s)
+  * compute
   * getReceiver
   * start
   * stop
-  * compute
 
