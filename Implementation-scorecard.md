@@ -14,7 +14,7 @@ Classes/Files to implement, x indicates implemented
   * addAccumulator
   * addInPlace
   * zero
-* org.apache.spark.Accumulator   2 constructor(s)
+* org.apache.spark.Accumulator  X 2 constructor(s)
 
 * org.apache.spark.AccumulatorParam   0 constructor(s)
   * $init$
@@ -735,14 +735,14 @@ Classes/Files to implement, x indicates implemented
   * eqNullSafe
   * when
   * otherwise
-  * between
+  * between X
   * isNaN
   * isNull
   * isNotNull
   * $bar$bar
   * or
   * $amp$amp
-  * and
+  * and X
   * $plus
   * plus
   * $minus
@@ -761,25 +761,25 @@ Classes/Files to implement, x indicates implemented
   * getField
   * substrwithColumn
   * substrwithnumber
-  * contains
+  * contains X
   * startsWithwithColumn
   * startsWithwithstring
   * endsWithwithColumn
   * endsWithwithstring
-  * alias
-  * as0
-  * as1
+  * alias X
+  * as0 X
+  * as1 X
   * as2
   * as3
   * as4
   * castwithDataType
-  * castwithstring
-  * desc
-  * asc
+  * castwithstring X
+  * desc X
+  * asc X
   * explain
-  * bitwiseOR
-  * bitwiseAND
-  * bitwiseXOR
+  * bitwiseOR X
+  * bitwiseAND X
+  * bitwiseXOR X
   * over
 * org.apache.spark.sql.DataFrame   1 constructor(s)
   * toString
@@ -787,12 +787,12 @@ Classes/Files to implement, x indicates implemented
   * toDFwithColNames
   * schema
   * dtypes
-  * columns
+  * columns X
   * printSchema
   * explainwithExtended
   * explain
   * isLocal
-  * show0
+  * show0 X
   * show1
   * show2
   * show3
@@ -808,20 +808,20 @@ Classes/Files to implement, x indicates implemented
   * orderBywithSortCols
   * orderBy
   * apply
-  * col
+  * col X
   * aswithstring
   * aswithSymbol
-  * select
+  * select X
   * selectwithCols
   * selectExpr
-  * filterwithColumn
-  * filterwithstring
+  * filterwithColumn X
+  * filterwithstring X
   * wherewithColumn
-  * wherewithstring
-  * groupBy
+  * wherewithstring X
+  * groupBy X
   * rollup
   * cube
-  * groupBywithCols
+  * groupBywithCols X
   * rollupwithCols
   * cubewithCols
   * agg0
@@ -847,30 +847,30 @@ Classes/Files to implement, x indicates implemented
   * dropDuplicates2
   * describe
   * headwithN
-  * head
+  * head X
   * first
   * map
-  * flatMap
+  * flatMap X
   * mapPartitions
   * foreach
   * foreachPartition
-  * take
+  * take X
   * collect
   * collectAsList
-  * count
+  * count X
   * repartition
   * coalesce
   * distinct
   * persist
-  * cache
+  * cache X
   * persistwithNewLevel
   * unpersistwithBlocking
   * unpersist
   * toJavaRDD
   * javaRDD
-  * registerTempTable
-  * write
-  * toJSON
+  * registerTempTable X
+  * write X
+  * toJSON X
   * inputFiles
 * org.apache.spark.sql.DataFrameNaFunctions   0 constructor(s)
   * drop0
@@ -922,7 +922,7 @@ Classes/Files to implement, x indicates implemented
   * sampleBywithnumber
 * org.apache.spark.sql.DataFrameWriter   0 constructor(s)
   * modewithSaveMode
-  * modewithstring
+  * modewithstring  X
   * format
   * option
   * optionswithMap
@@ -930,22 +930,22 @@ Classes/Files to implement, x indicates implemented
   * savewithPath
   * save
   * insertInto
-  * saveAsTable
+  * saveAsTable X
   * jdbc
   * json
   * parquet
   * orc
 * org.apache.spark.sql.GroupedData   0 constructor(s)
-  * agg0
+  * agg0 
   * agg1
   * agg2
   * agg3
-  * count
-  * mean
-  * max
-  * avg
-  * min
-  * sum
+  * count X
+  * mean X
+  * max X
+  * avg X
+  * min X
+  * sum X
 * org.apache.spark.sql.SQLContext   2 constructor(s)
   * setConf
   * setConfwithValue
