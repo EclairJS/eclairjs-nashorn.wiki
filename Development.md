@@ -12,3 +12,6 @@ The documentation for JavaScript API's is generated from the source code using [
 1. Commit changes ````git commit````
 1. Verify changes were published, open browser to ````https://eclairjs.github.io/eclairjs-nashorn/docs/jsdoc/````
 1. When complete checkout master ````git checkout master````.
+
+## Implementation Scorecard
+The list of what is yet to be implemented
