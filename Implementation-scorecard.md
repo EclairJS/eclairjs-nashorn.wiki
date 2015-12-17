@@ -79,14 +79,14 @@ Classes/Files to implement, **Bold** indicates implemented
   * remove
   * set
   * setAll
-  * setAppName
+  * **setAppName**
   * setExecutorEnv0
   * setExecutorEnv1
   * setExecutorEnv2
   * setIfMissing
   * setJarswithSeq
   * setJarswithstring[]
-  * setMaster
+  * **setMaster**
   * setSparkHome
   * toDebugString
 * org.apache.spark.SparkContext   4 constructor(s)
@@ -315,13 +315,13 @@ Classes/Files to implement, **Bold** indicates implemented
   * accumulator3
   * accumulator4
   * accumulator5
-  * addFile
-  * addJar
+  * **addFile**
+  * **addJar**
   * appName
   * binaryFiles
   * binaryFileswithMinPartitions
   * binaryRecords
-  * broadcast
+  * **broadcast**
   * cancelAllJobs
   * cancelJobGroup
   * clearCallSite
@@ -352,7 +352,7 @@ Classes/Files to implement, **Bold** indicates implemented
   * newAPIHadoopRDD
   * objectFile
   * objectFilewithMinPartitions
-  * parallelize
+  * **parallelize**
   * parallelizeDoubles
   * parallelizeDoubleswithNumSlices
   * parallelizePairs
@@ -369,8 +369,8 @@ Classes/Files to implement, **Bold** indicates implemented
   * sparkUser
   * startTime
   * statusTracker
-  * stop
-  * textFile
+  * **stop**
+  * **textFile**
   * textFilewithMinPartitions
   * union0
   * union1
@@ -624,14 +624,14 @@ Classes/Files to implement, **Bold** indicates implemented
 * org.apache.spark.rdd.RDD   2 constructor(s)
   * $plus$plus
   * aggregate
-  * cache
+  * **cache**
   * cartesian
   * checkpoint
   * coalesce
-  * collect
+  * **collect**
   * collectwithF
   * context
-  * count
+  * **count**
   * countApprox
   * countApproxDistinct
   * countApproxDistinctwithSp
@@ -640,14 +640,14 @@ Classes/Files to implement, **Bold** indicates implemented
   * dependencies
   * distinct
   * distinctwithNumPartitions
-  * filter
+  * **filter**
   * filterWith
   * first
-  * flatMap
+  * **flatMap**
   * flatMapWith
   * fold
-  * foreach
-  * foreachPartition
+  * **foreach**
+  * **foreachPartition**
   * foreachWith
   * getCheckpointFile
   * getStorageLevel
@@ -659,12 +659,12 @@ Classes/Files to implement, **Bold** indicates implemented
   * intersection1
   * intersection2
   * isCheckpointed
-  * isEmpty
+  * **isEmpty**
   * iterator
   * keyBy
   * localCheckpoint
-  * map
-  * mapPartitions
+  * **map**
+  * **mapPartitions**
   * mapPartitionsWithIndex
   * mapPartitionsWithSplit
   * mapWith
@@ -678,22 +678,22 @@ Classes/Files to implement, **Bold** indicates implemented
   * pipe2
   * preferredLocations
   * randomSplit
-  * reduce
+  * **reduce**
   * repartition
   * sample
   * saveAsObjectFile
   * saveAsTextFile
   * saveAsTextFilewithCodec
   * setName
-  * sortBy
+  * **sortBy**
   * sparkContext
   * subtract0
   * subtract1
   * subtract2
-  * take
+  * **take**
   * takeOrdered
   * takeSample
-  * toArray
+  * **toArray**
   * toDebugString
   * toJavaRDD
   * toLocalIterator
@@ -727,49 +727,49 @@ Classes/Files to implement, **Bold** indicates implemented
   * $percent
   * $plus
   * $times
-  * alias
-  * and
-  * apply
-  * as0
+  * **alias**
+  * **and**
+  * **apply**
+  * **as0**
   * as1
   * as2
   * as3
   * as4
-  * asc
-  * between
-  * bitwiseAND
-  * bitwiseOR
-  * bitwiseXOR
+  * **asc**
+  * **between**
+  * **bitwiseAND**
+  * **bitwiseOR**
+  * **bitwiseXOR**
   * castwithDataType
-  * castwithstring
-  * contains
-  * desc
-  * divide
+  * **castwithstring**
+  * **contains**
+  * **desc**
+  * **divide**
   * endsWithwithColumn
-  * endsWithwithstring
-  * eqNullSafe
-  * equalTo
-  * equals
-  * explain
-  * geq
-  * getField
-  * getItem
-  * gt
-  * hashCode
-  * in
-  * isNaN
-  * isNotNull
-  * isNull
-  * isin
-  * leq
-  * like
-  * lt
-  * minus
-  * mod
-  * multiply
-  * notEqual
-  * or
-  * otherwise
+  * **endsWithwithstring**
+  * **eqNullSafe**
+  * **equalTo**
+  * **equals**
+  * **explain**
+  * **geq**
+  * **getField**
+  * **getItem**
+  * **gt**
+  * **hashCode**
+  * **in**
+  * **isNaN**
+  * **isNotNull**
+  * **isNull**
+  * **isin**
+  * **leq**
+  * **like**
+  * **lt**
+  * **minus**
+  * **mod**
+  * **multiply**
+  * **notEqual**
+  * **or**
+  * **otherwise**
   * over
   * plus
   * rlike
@@ -780,100 +780,100 @@ Classes/Files to implement, **Bold** indicates implemented
   * toString
   * unary_$bang
   * unary_$minus
-  * when
+  * **when**
 * org.apache.spark.sql.DataFrame   1 constructor(s)
-  * agg0
+  * **agg0**
   * agg1
   * agg2
   * agg3
-  * apply
+  * **apply**
   * aswithSymbol
-  * aswithstring
-  * cache
-  * coalesce
-  * col
-  * collect
+  * **aswithstring**
+  * **cache**
+  * **coalesce**
+  * **col**
+  * **collect**
   * collectAsList
-  * columns
-  * count
-  * cube
+  * **columns**
+  * **count**
+  * **cube**
   * cubewithCols
-  * describe
-  * distinct
-  * dropDuplicates0
+  * **describe**
+  * **distinct**
+  * **dropDuplicates0**
   * dropDuplicates1
   * dropDuplicates2
   * dropwithColumn
-  * dropwithstring
-  * dtypes
-  * except
-  * explain
+  * **dropwithstring**
+  * **dtypes**
+  * **except**
+  * **explain**
   * explainwithExtended
   * explode
   * explodewithOutputColumn
-  * filterwithColumn
-  * filterwithstring
-  * first
-  * flatMap
-  * foreach
-  * foreachPartition
-  * groupBy
-  * groupBywithCols
-  * head
+  * **filterwithColumn**
+  * **filterwithstring**
+  * **first**
+  * **flatMap**
+  * **foreach**
+  * **foreachPartition**
+  * **groupBy**
+  * **groupBywithCols**
+  * **head**
   * headwithN
-  * inputFiles
-  * intersect
-  * isLocal
+  * **inputFiles**
+  * **intersect**
+  * **isLocal**
   * javaRDD
-  * join0
+  * **join0**
   * join1
   * join2
   * join3
   * join4
-  * limit
-  * map
-  * mapPartitions
-  * na
-  * orderBy
+  * **limit**
+  * **map**
+  * **mapPartitions**
+  * **na**
+  * **orderBy**
   * orderBywithSortCols
-  * persist
+  * **persist**
   * persistwithNewLevel
-  * printSchema
-  * randomSplit
+  * **printSchema**
+  * **randomSplit**
   * randomSplitwithSeed
-  * registerTempTable
-  * repartition
-  * rollup
+  * **registerTempTable**
+  * **repartition**
+  * **rollup**
   * rollupwithCols
-  * sample
+  * **sample**
   * samplewithSeed
-  * schema
-  * select
-  * selectExpr
-  * selectwithCols
-  * show0
+  * **schema**
+  * **select**
+  * **selectExpr**
+  * **selectwithCols**
+  * **show0**
   * show1
   * show2
   * show3
-  * sort
+  * **sort**
   * sortwithSortCols
   * stat
-  * take
-  * toDF
+  * **take**
+  * **toDF**
   * toDFwithColNames
-  * toJSON
-  * toJavaRDD
+  * **toJSON**
+  * **toJavaRDD**
   * toString
-  * unionAll
-  * unpersist
+  * **unionAll**
+  * **unpersist**
   * unpersistwithBlocking
   * wherewithColumn
-  * wherewithstring
+  * **wherewithstring**
   * withColumn
-  * withColumnRenamed
-  * write
+  * **withColumnRenamed**
+  * **write**
 * org.apache.spark.sql.DataFrameNaFunctions   0 constructor(s)
-  * drop0
+  * **drop0**
   * drop1
   * drop2
   * drop3
@@ -899,15 +899,15 @@ Classes/Files to implement, **Bold** indicates implemented
   * jdbc0
   * jdbc1
   * jdbc2
-  * json0
-  * json1
-  * json2
+  * **json0**
+  * **json1**
+  * **json2**
   * load
   * loadwithPath
   * option
   * optionswithMap
   * orc
-  * parquet
+  * **parquet**
   * schema
   * table
 * org.apache.spark.sql.DataFrameStatFunctions   0 constructor(s)
@@ -926,31 +926,31 @@ Classes/Files to implement, **Bold** indicates implemented
   * jdbc
   * json
   * modewithSaveMode
-  * modewithstring
+  * **modewithstring**
   * option
   * optionswithMap
   * orc
   * parquet
   * partitionBy
   * save
-  * saveAsTable
+  * **saveAsTable**
   * savewithPath
 * org.apache.spark.sql.GroupedData   0 constructor(s)
   * agg0
   * agg1
   * agg2
   * agg3
-  * avg
-  * count
-  * max
-  * mean
-  * min
-  * sum
+  * **avg**
+  * **count**
+  * **max**
+  * **mean**
+  * **min**
+  * **sum**
 * org.apache.spark.sql.SQLContext   2 constructor(s)
   * baseRelationToDataFrame
   * cacheTable
   * clearCache
-  * createDataFrame0
+  * **createDataFrame0**
   * createDataFrame1
   * createDataFrame2
   * createDataFrame3
@@ -968,11 +968,11 @@ Classes/Files to implement, **Bold** indicates implemented
   * range0
   * range1
   * range2
-  * read
+  * **read**
   * setConf
   * setConfwithValue
-  * sql
-  * table
+  * **sql**
+  * **table**
   * tableNames
   * tableNameswithDatabaseName
   * tables
@@ -994,20 +994,20 @@ Classes/Files to implement, **Bold** indicates implemented
   * $minus
   * $plus
   * $times
-  * div
-  * greater
-  * greaterEq
-  * isMultipleOf
-  * isZero
-  * less
-  * lessEq
-  * max
-  * milliseconds
-  * min
-  * minus
-  * plus
+  * **div**
+  * **greater**
+  * **greaterEq**
+  * **isMultipleOf**
+  * **isZero**
+  * **less**
+  * **lessEq**
+  * **max**
+  * **milliseconds**
+  * **min**
+  * **minus**
+  * **plus**
   * prettyPrint
-  * times
+  * **times**
   * toFormattedString
   * toString
 * org.apache.spark.streaming.StreamingContext   6 constructor(s)
@@ -1059,14 +1059,14 @@ Classes/Files to implement, **Bold** indicates implemented
   * toString
   * until
 * org.apache.spark.streaming.api.java.JavaDStream   1 constructor(s)
-  * cache
-  * compute
-  * filter
-  * persist
-  * persistwithStorageLevel
-  * repartition
-  * union
-  * window
+  * **cache**
+  * **compute**
+  * **filter**
+  * **persist**
+  * **persistwithStorageLevel**
+  * **repartition**
+  * **union**
+  * **window**
   * windowwithSlideDuration
   * wrapRDD
 * org.apache.spark.streaming.api.java.JavaInputDStream   1 constructor(s)
@@ -1208,4 +1208,3 @@ Classes/Files to implement, **Bold** indicates implemented
   * getReceiver
   * start
   * stop
-
