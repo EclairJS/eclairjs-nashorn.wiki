@@ -4,9 +4,17 @@
 2. Download and Install  [IntelliJ IDEA 15 Ultimate](https://www.jetbrains.com/idea/download/) Ultimate is required for the mixed Java/JavaScript debugging.
 3. Open IntelliJ from the menu "File -> open" When the Maven project is opened, IntelliJ will display the message "Maven projects need to be imported" select "Enable auto-import"
 4. From the menu bar Run -> Edit Cnnfigurations…
-5. Create a new new Java “Application” configuration.![text](images/intellij_run_config.png)
+5. Create a new new Java “Application” configuration.![intelliJ](images/intellij_run_config.png)
 6. Save SparkJS configuration.
 7. From the menu "Run SparkJS" or "Debug SparkJS"
+
+### Netbeans Java EE 8.1
+1. Check out the ````git checkout master```` branch
+2. Download and Install  [Netbeans Java EE 8.1](https://netbeans.org/downloads/) Jave EE is required for the mixed Java/JavaScript debugging.
+3. From the menu bar "File -> Open" navigate to eclairjs-nashorn
+4. From the menu bar "Run -> Set Project Configuration -> customize"
+5. Select "Run" from the categories list ![netbeans](images/netbeans_run_config.png)
+6. From the menu bar "Run -> Run Project (eclairjs-nshorn)" or "Debug Project (eclairjs-nashorn)"
 
 ## API Documentation
 The documentation for JavaScript API's is generated from the source code using [JSDoc](http://usejsdoc.org/). To generate and update the published [API documentation](https://eclairjs.github.io/eclairjs-nashorn/docs/jsdoc/):
