@@ -4,7 +4,7 @@
 2. Download and Install  [IntelliJ IDEA 15 Ultimate](https://www.jetbrains.com/idea/download/) Ultimate is required for the mixed Java/JavaScript debugging.
 3. Open IntelliJ from the menu "File -> open" When the Maven project is opened, IntelliJ will display the message "Maven projects need to be imported" select "Enable auto-import"
 4. From the menu bar Run -> Edit Cnnfigurations…
-5. Create a new new Java “Application” configuration.![text](wiki/images/intellij_run_config.png)
+5. Create a new new Java “Application” configuration.![text](images/intellij_run_config.png)
 6. 
 
 ## API Documentation
