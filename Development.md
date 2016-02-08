@@ -5,7 +5,8 @@
 3. Open IntelliJ from the menu "File -> open" When the Maven project is opened, IntelliJ will display the message "Maven projects need to be imported" select "Enable auto-import"
 4. From the menu bar Run -> Edit Cnnfigurations…
 5. Create a new new Java “Application” configuration.![text](images/intellij_run_config.png)
-6. 
+6. Save SparkJS configuration.
+7. From the menu "Run SparkJS" or "Debug SparkJS"
 
 ## API Documentation
 The documentation for JavaScript API's is generated from the source code using [JSDoc](http://usejsdoc.org/). To generate and update the published [API documentation](https://eclairjs.github.io/eclairjs-nashorn/docs/jsdoc/):
