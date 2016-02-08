@@ -1,5 +1,11 @@
 ## Development Environment 
-TODO
+### IntelliJ IDEA 15
+1. Check out the ````git checkout master```` branch
+2. Download and Install  [IntelliJ IDEA 15 Ultimate](https://www.jetbrains.com/idea/download/) Ultimate is required for the mixed Java/JavaScript debugging.
+3. Open IntelliJ from the menu "File -> open" When the Maven project is opened, IntelliJ will display the message "Maven projects need to be imported" select "Enable auto-import"
+4. From the menu bar Run -> Edit Cnnfigurations…
+5. Create a new new Java “Application” configuration.
+6. 
 
 ## API Documentation
 The documentation for JavaScript API's is generated from the source code using [JSDoc](http://usejsdoc.org/). To generate and update the published [API documentation](https://eclairjs.github.io/eclairjs-nashorn/docs/jsdoc/):
