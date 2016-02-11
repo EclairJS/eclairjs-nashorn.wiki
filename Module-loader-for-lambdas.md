@@ -1,0 +1,19 @@
+We have been having several design discussions around [Issue 12](https://github.com/EclairJS/eclairjs-nashorn/issues/12) and wanted to have a place to capture the architectural proposals/ideas that we are investigating as it is a relatively complicated problem to solve.  The main crux of the issue is we need a way to pass any modules required by a user that are used in lambda functions from the driver to the worker node that will execute the function.  For example consider the following:
+```javascript
+var sc = new SparkContext("local[*]", "Linear Regression Test");
+
+var data = sc.textFile("examples/data/lpsa.data").cache();
+var scopeVars = {};
+var parsedData = data.map( function(s) {
+    var parts = s.split(",");
+    var features = parts[1].split(" ");
+    return new LabeledPoint(parts[0], new DenseVector(features));
+ });
+var t = parsedData.take(5);
+print("take 5 = " + JSON.stringify(parsedData.take(5)));
+```
+The LabeledPoint and DenseVector used in the map function need to be "required" so they are available on the worker node.
+
+#### Proposal 1:
+* We currently load all of our Spark files in SparkBootstrap.js so they are all available on the driver.  This will stay the same.
+* Add a method to our SparkContext wrapper for which the user can add files to be used in lambda functions (e.g. SparkContext.addJSFile(pathToLocalFile)).  This function will call SparkContext.addFile() so that it will be available to the worker nodes that execute the lambda functions.  The user will only have to call our addJSFile for only those modules used directly in lambdas.
