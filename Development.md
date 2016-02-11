@@ -32,4 +32,4 @@ The documentation for JavaScript API's is generated from the source code using [
 The list of what is yet to be implemented is [here](Implementation-scorecard)
 
 ## Architectural Design Proposals
-* [Module loader for lambda functions running on worker nodes](Module-loader)
+* [Module loader for lambda functions running on worker nodes](Module-loader-for-lambdas)
