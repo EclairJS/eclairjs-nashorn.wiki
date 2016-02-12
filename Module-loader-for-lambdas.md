@@ -18,7 +18,7 @@ The LabeledPoint and DenseVector used in the map function need to be "required" 
 We investigated the use of "amp/requires", the key drawback to this approach is knowledge of the variable that the required result is assigned to for use in the LAMDA functions.
 ```javascript
 var myLP = require("LabeledPoint");
-var DenseVector = require(""DenseVector");
+var DenseVector = require("DenseVector");
 var sc = new SparkContext("local[*]", "Linear Regression Test");
 
 var data = sc.textFile("examples/data/lpsa.data").cache();
