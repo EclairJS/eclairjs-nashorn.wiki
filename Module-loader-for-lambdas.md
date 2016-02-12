@@ -18,5 +18,6 @@ The LabeledPoint and DenseVector used in the map function need to be "required" 
 * We currently load all of our Spark files in SparkBootstrap.js so they are all available on the driver.  This will stay the same.
 * Add a method to our SparkContext wrapper for which the user can add files to be used in lambda functions (e.g. SparkContext.addJavaScriptFile(pathToLocalFile)).  The user will only have to call our addJavaScriptFile for only those modules used directly in lambdas.  This function will:
   * Call SparkContext.addFile() so that it will be available to the worker nodes that execute the lambda functions.
-  * Keep track of what JavaScript modules have been added (e.g. 'required') by lambda functions.
+  * Keep track of what JavaScript modules have been added (e.g. 'required') by lambda functions (by className?).
 * When we construct the wrapper for the lambda function we will consult SparkContext (or Utils??) to see what modules have been required for it and use SparkFiles.get(fileName) to find it's download location.
+  * In org.eclairjs.nashorn.Utils.javaToJs() we invoke the JS function src.main.resources.Utils.createJavaWrapperObject() where we know the className that can be used to lookup what modules need to be added from previous addJavaScriptFile calls.
