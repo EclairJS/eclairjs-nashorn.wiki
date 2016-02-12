@@ -17,7 +17,7 @@ The LabeledPoint and DenseVector used in the map function need to be "required" 
 ##### Issues with using "requires"
 We investigated the use of "amp/requires", the key drawback to this approach is knowledge of the variable that the required result is assigned to for use in the LAMDA functions.
 ```javascript
-var myLP = require(""LabeledPoint");
+var myLP = require("LabeledPoint");
 var DenseVector = require(""DenseVector");
 var sc = new SparkContext("local[*]", "Linear Regression Test");
 
@@ -36,11 +36,20 @@ var t = parsedData.take(5);
 print("take 5 = " + JSON.stringify(parsedData.take(5)));
 ```  
 
-
 #### Proposal 1:
+* Have the user 'require' modules needed by lambda functions in the lambda functions
+
+#### Proposal 2:
 * We currently load all of our Spark files in SparkBootstrap.js so they are all available on the driver.  This will stay the same.
 * Add a method to our SparkContext wrapper for which the user can add files to be used in lambda functions (e.g. SparkContext.addJavaScriptFile(pathToLocalFile)).  The user will only have to call our addJavaScriptFile for only those modules used directly in lambdas.  This function will:
   * Call SparkContext.addFile() so that it will be available to the worker nodes that execute the lambda functions.
   * Keep track of what JavaScript modules have been added (e.g. 'required') by lambda functions (by className?).
 * When we construct the wrapper for the lambda function we will consult SparkContext (or Utils??) to see what modules have been required for it and use SparkFiles.get(fileName) to find it's download location.
   * In org.eclairjs.nashorn.Utils.javaToJs() we invoke the JS function src.main.resources.Utils.createJavaWrapperObject() where we know the className that can be used to lookup what modules need to be added from previous addJavaScriptFile calls.
+
+#### Proposal 3:
+* We currently load all of our Spark files in SparkBootstrap.js so they are all available on the driver.  This will stay the same.
+* With the code delivered for [Issue 111](https://github.com/EclairJS/eclairjs-nashorn/issues/111) we now have the ability to bind variables to lambda functions.  Since a 'require' is really just a variable declaration we can use this solution to pass module bindings to lambda functions that use them.
+  * This improves on proposal 1 because the require will only have to be done once at the top of the file and can be bound to multiple lambdas if need be whereas with proposal 1 the user would have to setup variable declaration multiple times if same module was needed for more than one lambda function.
+  * This improves on proposal 2 because only the lambda functions that actually need them will get the modules.
+* When we construct the JSFunction everything we need will be bound to the lambda so we will know what modules need to be loaded on the worker node.
