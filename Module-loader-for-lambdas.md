@@ -47,7 +47,7 @@ print("take 5 = " + JSON.stringify(parsedData.take(5)));
 * When we construct the wrapper for the lambda function we will consult SparkContext (or Utils??) to see what modules have been required for it and use SparkFiles.get(fileName) to find it's download location.
   * In org.eclairjs.nashorn.Utils.javaToJs() we invoke the JS function src.main.resources.Utils.createJavaWrapperObject() where we know the className that can be used to lookup what modules need to be added from previous addJavaScriptFile calls.
 
-#### Proposal 3:
+#### Proposal 3 (currently under investigation):
 * We currently load all of our Spark files in SparkBootstrap.js so they are all available on the driver.  This will stay the same.
 * With the code delivered for [Issue 111](https://github.com/EclairJS/eclairjs-nashorn/issues/111) we now have the ability to bind variables to lambda functions.  Since a 'require' is really just a variable declaration we can use this solution to pass module bindings to lambda functions that use them.
   * This improves on proposal 1 because the require will only have to be done once at the top of the file and can be bound to multiple lambdas if need be whereas with proposal 1 the user would have to setup variable declaration multiple times if same module was needed for more than one lambda function.
