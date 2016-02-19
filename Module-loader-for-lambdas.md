@@ -53,3 +53,6 @@ print("take 5 = " + JSON.stringify(parsedData.take(5)));
   * This improves on proposal 1 because the require will only have to be done once at the top of the file and can be bound to multiple lambdas if need be whereas with proposal 1 the user would have to setup variable declaration multiple times if same module was needed for more than one lambda function.
   * This improves on proposal 2 because only the lambda functions that actually need them will get the modules.
 * When we construct the JSFunction everything we need will be bound to the lambda so we will know what modules need to be loaded on the worker node.
+
+This seems to work for simple cases.  Have had to create our own require (just using jvm-nmp with some minor modifications for now).  Can require a simple module and assign it to a var that gets bound to a lambda function and serialized as a string that is then converted back into JS in org/eclairjs/nashorn/Utils.javajavaToJs().  Problem still remains for more complicated required modules like mllib/regression/LabeledPoint.js.  Can serialize the class but deserialization remains an issue.  This work is being done on 'lambdaReqiure' branch.
+
