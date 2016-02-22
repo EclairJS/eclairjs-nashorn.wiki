@@ -54,5 +54,22 @@ print("take 5 = " + JSON.stringify(parsedData.take(5)));
   * This improves on proposal 2 because only the lambda functions that actually need them will get the modules.
 * When we construct the JSFunction everything we need will be bound to the lambda so we will know what modules need to be loaded on the worker node.
 
-This seems to work for simple cases.  Have had to create our own require (just using [jvm-npm](https://github.com/nodyn/jvm-npm.git) with some minor modifications for now).  Can require a simple module and assign it to a var that gets bound to a lambda function and serialized as a string that is then converted back into JS in org/eclairjs/nashorn/Utils.javajavaToJs().  Problem still remains for more complicated required modules like mllib/regression/LabeledPoint.js.  Can serialize the class but deserialization remains an issue.  This work is being done on 'lambdaReqiure' branch.
+##### Discovered thus far:
+This seems to work for simple cases (see [example](https://github.com/EclairJS/eclairjs-nashorn/blob/lambdaRequire/examples/require_js.js)).  Have had to create our own require (just using [jvm-npm](https://github.com/nodyn/jvm-npm.git) with some minor modifications for now).  Can require a simple module and assign it to a var that gets bound to a lambda function and serialized as a string that is then converted back into JS in org/eclairjs/nashorn/Utils.javajavaToJs().  Problem still remains for more complicated required modules (that are proper classes) like mllib/regression/LabeledPoint.js.  Can serialize the class (to a string only) but deserialization remains an issue.  This work is being done on 'lambdaReqiure' branch.  The basic flow is this:
+
+1) Module gets 'required' and passed through lambda as bound argument e.g.:
+from [linearregression.js](https://github.com/EclairJS/eclairjs-nashorn/blob/lambdaRequire/examples/mllib/linearregressiontest.js)
+```javascript
+var LabeledPoint = require('mllib/regression/LabeledPoint');
+var parsedData = data.map(function(s, LabeledPoint) {
+    var parts = s.split(",");
+    var features = parts[1].split(" ");
+    return new LabeledPoint(parts[0], new DenseVector(features));
+ }, [LabeledPoint]);
+```
+2) Under the lambda function (e.g. in this case RDD.map()) we call createLambdaFunction() in [Utils.js](https://github.com/EclairJS/eclairjs-nashorn/blob/lambdaRequire/src/main/resources/Utils.js) which examines and unwraps any bound arguments.  Here we can recognize the bound module and serialize it as a String.  It is not a live object at this point because we don't have an instance of it yet (recall user is passing it through to use inside of lambda function)  so I think all we can do is serialize it as a String although it does implement JavaWrapper (once it's a live object) and does have a member function getJavaObject().  I think this is one of the stumbling points e.g. in Utils.unwrapObject() the else gets executed on the return:
+```javascript
+return (obj && obj.getJavaObject) ? obj.getJavaObject() : obj;
+```
+3) On the deserialization we have a similar problem.  In [Utils.javaToJs](https://github.com/EclairJS/eclairjs-nashorn/blob/lambdaRequire/src/main/java/org/eclairjs/nashorn/Utils.java) we drop all the way into the final else (and this is obviously because it's getting serialized as java.lang.String instead of it's proper type) and then Utils.convertJavaStringToJSFunction() is invoked on it to make it an instance of the module class (which I actually think is working), but then if the user goes to do a "new" on the required class/module to return out of the lambda as with the example above, we invoke [Utils.jsToJava](https://github.com/EclairJS/eclairjs-nashorn/blob/lambdaRequire/src/main/java/org/eclairjs/nashorn/Utils.java) where again getJavaObject() is not a member because we don't have that live instance of it yet as user is "newing" it, so it falls through to the ```javascript else if(o instanceof JSObject)``` which is not what we want.
 
