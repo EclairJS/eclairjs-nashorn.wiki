@@ -55,7 +55,7 @@ print("take 5 = " + JSON.stringify(parsedData.take(5)));
 * When we construct the JSFunction everything we need will be bound to the lambda so we will know what modules need to be loaded on the worker node.
 
 ##### Discovered thus far:
-This seems to work for simple cases (see [example](https://github.com/EclairJS/eclairjs-nashorn/blob/lambdaRequire/examples/require_js.js)).  Have had to create our own require (just using [jvm-npm](https://github.com/nodyn/jvm-npm.git) with some minor modifications for now).  Can require a simple module and assign it to a var that gets bound to a lambda function and serialized as a string that is then converted back into JS in org/eclairjs/nashorn/Utils.javajavaToJs().  Problem still remains for more complicated required modules (that are proper classes) like mllib/regression/LabeledPoint.js.  Can serialize the class (to a string only) but deserialization remains an issue.  This work is being done on 'lambdaReqiure' branch.  The basic flow is this:
+This seems to work for simple cases (see [example](https://github.com/EclairJS/eclairjs-nashorn/blob/lambdaRequire/examples/simple_lambda_require.js)).  Have had to create our own require (just using [jvm-npm](https://github.com/nodyn/jvm-npm.git) with some minor modifications for now).  Can require a simple module and assign it to a var that gets bound to a lambda function and serialized as a string that is then converted back into JS in org/eclairjs/nashorn/Utils.javajavaToJs().  Problem still remains for more complicated required modules (that are proper classes) like mllib/regression/LabeledPoint.js.  Can serialize the class (to a string only) but deserialization remains an issue.  This work is being done on 'lambdaReqiure' branch.  The basic flow is this:
 
 1) Module gets 'required' and passed through lambda as bound argument e.g.:
 from [linearregression.js](https://github.com/EclairJS/eclairjs-nashorn/blob/lambdaRequire/examples/mllib/linearregressiontest.js)
@@ -72,4 +72,20 @@ var parsedData = data.map(function(s, LabeledPoint) {
 return (obj && obj.getJavaObject) ? obj.getJavaObject() : obj;
 ```
 3) On the deserialization we have a similar problem.  In [Utils.javaToJs](https://github.com/EclairJS/eclairjs-nashorn/blob/lambdaRequire/src/main/java/org/eclairjs/nashorn/Utils.java) we drop all the way into the final else (and this is obviously because it's getting serialized as java.lang.String instead of it's proper type) and then Utils.convertJavaStringToJSFunction() is invoked on it to make it an instance of the module class (which I actually think is working), but then if the user goes to do a "new" on the required class/module to return out of the lambda as with the example above, we invoke [Utils.jsToJava](https://github.com/EclairJS/eclairjs-nashorn/blob/lambdaRequire/src/main/java/org/eclairjs/nashorn/Utils.java) where again getJavaObject() is not a member because we don't have that live instance of it yet as user is "newing" it, so it falls through to the ```javascript else if(o instanceof JSObject)``` which is not what we want.
+
+##### Route that seems to be working:
+Both [simple](https://github.com/EclairJS/eclairjs-nashorn/blob/lambdaRequire/examples/simple_lambda_require.js) and [linearregression](https://github.com/EclairJS/eclairjs-nashorn/blob/lambdaRequire/examples/mllib/linearregressiontest.js) requires bound to lambda functions are working with a slight modification to the above 3rd proposal.  The route to get it working is the following:
+
+1. Pulled in Brian's work that does serialization of args and invocation of lambda functions all on JS side.
+2. Still supplying our own 'require'
+ - This is still being done using [jvm-npm](https://github.com/nodyn/jvm-npm.git) but with a few minor modifications.
+ - Using 'Module' to keep track of module body, name and exports. Returning entire module on require.  
+ - Keeping track of required modules with [Utils.addRequiredFile](https://github.com/EclairJS/eclairjs-nashorn/blob/lambdaRequire/src/main/resources/Utils.js)
+ - Dependency modules (e.g. LabeledPoint needs to require JavaWrapper) are correctly being added to list of required files when parent required file is being read in (e.g. JavaWrapper is added in Utils when added 'require' is encountered upon reading in LabeledPoint). **_Still need to pass dependencies to lambda function - right now they are still in SparkBootstrap - Need to go through and make sure all dependencies are properly 'required'_**
+3. Using argBinding of modules to lambda functions as originally proposed.
+ - In evaluating argBindings if it's discovered that arg is a module by consulting [Utils.isRequiredFile](https://github.com/EclairJS/eclairjs-nashorn/blob/lambdaRequire/src/main/resources/Utils.js) it is serialized in [Serialize.jsModule(https://github.com/EclairJS/eclairjs-nashorn/blob/lambdaRequire/src/main/resources/Serialize.js)]() by doing an 'eval' on the module body to get the JS code into the Nashorn JavaScript engine for the current worker node and then it's exports are returned from the serialization function to be passed as args to lambda function (this actually seems to be working decently).
+
+Note: There is an error that is encountered on the 'parsedData.take(5)' in the linearregression.js example (after the map call - require test).  It seems to be on the Serialize.javaToJs(value) in RDD.take() while looping through the results.  In putting LabeledPoint back into SparkBootstrap and not using module binding to lambda function the same error persists.  **_This needs to be further investigated to make sure the example works in it's entirety_** although it doesn't seem to be a result of the require code.
+
+Note2: **_If we go this route we will still need to make sure all of our modules properly require their dependencies and use module.exports_**
 
