@@ -6,54 +6,55 @@ The implemented numbers are programatically generated, and are not completely ac
 a implemented function name does not match the generated name,  or where the function does not make sense to implement in javascript.
 
 
-      Number of classes: 69
-      Number of functions: 1144
-      Number of jsdoc functions: 1013
+      Number of classes: 94
+      Number of functions: 1347
 
 
-       Number of implemented classes: 30
-       Number of implemented functions (exact name match): 257
-       Number of total implemented functions: 377
+       Number of implemented classes: 89
+       Number of implemented functions (exact name match): 523
+       Number of total implemented functions: 900
             
 
-* org.apache.spark.Accumulable   2 constructor(s)
+* org.apache.spark.Accumulable   2 constructor(s) 
   * $plus$eq   
   * $plus$plus$eq   
-  * add   
-  * localValue   
-  * merge   
-  * setValue   
-  * toString   
-  * value   
+  * add  X
+  * localValue  X
+  * merge  X
+  * setValue  X
+  * toString  X
+  * value  X
   * value_$eq   
-* org.apache.spark.AccumulableParam   0 constructor(s)
-  * addAccumulator   
-  * addInPlace   
-  * zero   
-* org.apache.spark.Accumulator   2 constructor(s)
+* org.apache.spark.AccumulableParam   0 constructor(s) 
+  * addAccumulator  X
+  * addInPlace  X
+  * zero  X
+* org.apache.spark.Accumulator   2 constructor(s) 
 
-* org.apache.spark.AccumulatorParam   0 constructor(s)
+* org.apache.spark.AccumulatorParam   0 constructor(s) 
   * $init$   
-  * addAccumulator   
-* org.apache.spark.FutureAction   0 constructor(s)
+  * addAccumulator  X
+* org.apache.spark.FutureAction   0 constructor(s) 
   * $init$   
-  * cancel   
-  * get   
-  * isCancelled   
+  * cancel  X
+  * get  X
+  * isCancelled  X
   * isCompleted   
-  * jobIds   
+  * jobIds  X
   * onComplete   
   * ready   
   * result   
   * value   
-* org.apache.spark.Partition   0 constructor(s)
+* org.apache.spark.Logging   0 constructor(s) 
+  * $init$   
+* org.apache.spark.Partition   0 constructor(s) 
   * $init$   
   * hashCode   
   * index   
-* org.apache.spark.Partitioner   1 constructor(s)
+* org.apache.spark.Partitioner   1 constructor(s) 
   * getPartition  X
   * numPartitions  X
-* org.apache.spark.SimpleFutureAction   0 constructor(s)
+* org.apache.spark.SimpleFutureAction   0 constructor(s) 
   * cancel   
   * isCancelled   
   * isCompleted   
@@ -62,7 +63,7 @@ a implemented function name does not match the generated name,  or where the fun
   * ready   
   * result   
   * value   
-* org.apache.spark.SparkConf   2 constructor(s)
+* org.apache.spark.SparkConf   2 constructor(s) 
   * clone   
   * contains   
   * get   
@@ -80,16 +81,10 @@ a implemented function name does not match the generated name,  or where the fun
   * getSizeAsBytes1   
   * getSizeAsBytes2   
   * getSizeAsGb   
-  * getSizeAsGbwithDefaultValue   
   * getSizeAsKb   
-  * getSizeAsKbwithDefaultValue   
   * getSizeAsMb   
-  * getSizeAsMbwithDefaultValue   
   * getTimeAsMs   
-  * getTimeAsMswithDefaultValue   
   * getTimeAsSeconds   
-  * getTimeAsSecondswithDefaultValue   
-  * getwithDefaultValue   
   * registerAvroSchemas   
   * registerKryoClasses   
   * remove   
@@ -100,23 +95,21 @@ a implemented function name does not match the generated name,  or where the fun
   * setExecutorEnv1   
   * setExecutorEnv2   
   * setIfMissing   
-  * setJarswithSeq   
   * setJarswithstring[]   
   * setMaster  X
   * setSparkHome   
   * toDebugString   
-* org.apache.spark.SparkContext   4 constructor(s)
-  * accumulable   
+* org.apache.spark.SparkContext   4 constructor(s) 
+  * accumulable  X
   * accumulableCollection   
-  * accumulablewithName   
-  * accumulator   
-  * accumulatorwithName   
+  * accumulablewithParam   
+  * accumulator  X
+  * accumulatorwithParam   
   * addFile  X
-  * addFilewithRecursive   
   * addJar  X
-  * appName   
-  * applicationAttemptId   
-  * applicationId   
+  * appName  X
+  * applicationAttemptId  X
+  * applicationId  X
   * binaryFiles   
   * binaryRecords   
   * broadcast  X
@@ -125,16 +118,16 @@ a implemented function name does not match the generated name,  or where the fun
   * clearCallSite   
   * clearFiles   
   * clearJars   
-  * clearJobGroup   
+  * clearJobGroup  X
   * defaultMinPartitions   
   * defaultMinSplits   
   * defaultParallelism   
   * emptyRDD   
-  * files   
+  * files  X
   * getCheckpointDir   
-  * getConf   
+  * getConf  X
   * getExecutorMemoryStatus   
-  * getLocalProperty   
+  * getLocalProperty  X
   * getPersistentRDDs   
   * getSchedulingMode   
   * hadoopConfiguration   
@@ -142,19 +135,20 @@ a implemented function name does not match the generated name,  or where the fun
   * hadoopFile1   
   * hadoopFile2   
   * hadoopRDD   
-  * initLocalProperties   
-  * isLocal   
-  * jars   
+  * initLocalProperties  X
+  * isLocal  X
+  * isStopped  X
+  * jars  X
   * makeRDD   
   * makeRDDwithNumSlices   
-  * master   
+  * master  X
   * metricsSystem   
   * newAPIHadoopFile   
-  * newAPIHadoopFilewithFClass   
+  * newAPIHadoopFilewithConf   
   * newAPIHadoopRDD   
   * objectFile   
   * parallelize  X
-  * range   
+  * range  X
   * runJob0   
   * runJob1   
   * runJob2   
@@ -169,26 +163,26 @@ a implemented function name does not match the generated name,  or where the fun
   * sequenceFile1   
   * sequenceFile2   
   * setCallSite   
-  * setCheckpointDir   
-  * setJobDescription   
-  * setJobGroup   
-  * setLocalProperty   
-  * setLogLevel   
-  * statusTracker   
+  * setCheckpointDir  X
+  * setJobDescription  X
+  * setJobGroup  X
+  * setLocalProperty  X
+  * setLogLevel  X
+  * statusTracker  X
   * stop  X
   * submitJob   
   * textFile  X
   * union   
   * unionwithRest   
-  * version   
-  * wholeTextFiles   
-* org.apache.spark.SparkStatusTracker   0 constructor(s)
-  * getActiveJobIds   
-  * getActiveStageIds   
-  * getJobIdsForGroup   
-  * getJobInfo   
-  * getStageInfo   
-* org.apache.spark.TaskContext   1 constructor(s)
+  * version  X
+  * wholeTextFiles  X
+* org.apache.spark.SparkStatusTracker   0 constructor(s) 
+  * getActiveJobIds  X
+  * getActiveStageIds  X
+  * getJobIdsForGroup  X
+  * getJobInfo  X
+  * getStageInfo  X
+* org.apache.spark.TaskContext   1 constructor(s) 
   * addOnCompleteCallback   
   * addTaskCompletionListenerwithTaskCompletionListener   
   * addTaskCompletionListenerwithfunc   
@@ -201,117 +195,105 @@ a implemented function name does not match the generated name,  or where the fun
   * runningLocally   
   * stageId   
   * taskAttemptId   
-* org.apache.spark.api.java.JavaPairRDD   1 constructor(s)
-  * aggregateByKey0   
-  * aggregateByKey1   
-  * aggregateByKey2   
-  * cache   
-  * coalesce   
-  * coalescewithShuffle   
-  * cogroup0   
-  * cogroup1   
-  * cogroup2   
-  * cogroup3   
-  * cogroup4   
-  * cogroup5   
-  * cogroup6   
-  * cogroup7   
-  * cogroup8   
-  * collectAsMap   
-  * combineByKey0   
-  * combineByKey1   
-  * combineByKey2   
-  * combineByKey3   
-  * countApproxDistinctByKey0   
-  * countApproxDistinctByKey1   
-  * countApproxDistinctByKey2   
-  * countByKey   
-  * countByKeyApprox   
-  * countByKeyApproxwithConfidence   
-  * distinct   
-  * distinctwithNumPartitions   
-  * filter   
-  * first   
-  * flatMapValues   
-  * foldByKey0   
-  * foldByKey1   
-  * foldByKey2   
-  * fullOuterJoin0   
-  * fullOuterJoin1   
-  * fullOuterJoin2   
-  * groupByKey0   
-  * groupByKey1   
-  * groupByKey2   
-  * groupWith0   
-  * groupWith1   
-  * groupWith2   
-  * intersection   
-  * join0   
-  * join1   
-  * join2   
-  * keys   
-  * leftOuterJoin0   
-  * leftOuterJoin1   
-  * leftOuterJoin2   
-  * lookup   
-  * mapValues   
-  * partitionBy   
-  * persist   
-  * reduceByKey0   
-  * reduceByKey1   
-  * reduceByKey2   
-  * reduceByKeyLocally   
-  * repartition   
-  * repartitionAndSortWithinPartitions   
-  * repartitionAndSortWithinPartitionswithComp   
-  * rightOuterJoin0   
-  * rightOuterJoin1   
-  * rightOuterJoin2   
-  * sample   
-  * sampleByKey   
-  * sampleByKeyExact   
-  * sampleByKeyExactwithSeed   
-  * sampleByKeywithSeed   
-  * samplewithSeed   
-  * saveAsHadoopDataset   
-  * saveAsHadoopFile0   
-  * saveAsHadoopFile1   
-  * saveAsHadoopFile2   
-  * saveAsNewAPIHadoopDataset   
-  * saveAsNewAPIHadoopFile   
-  * saveAsNewAPIHadoopFilewithConf   
-  * setName   
-  * sortByKey0   
-  * sortByKey1   
-  * sortByKey2   
-  * sortByKey3   
-  * sortByKey4   
-  * sortByKey5   
-  * subtract0   
-  * subtract1   
-  * subtract2   
-  * subtractByKey0   
-  * subtractByKey1   
-  * subtractByKey2   
-  * union   
-  * unpersist   
-  * unpersistwithBlocking   
-  * values   
-  * wrapRDD   
-* org.apache.spark.api.java.JavaRDD   1 constructor(s)
+* org.apache.spark.api.java.JavaPairRDD   1 constructor(s) 
+  * aggregateByKey0  X
+  * aggregateByKey1  X
+  * aggregateByKey2  X
   * cache  X
   * coalesce  X
-  * coalescewithShuffle   
+  * cogroup0  X
+  * cogroup1  X
+  * cogroup2  X
+  * cogroup3  X
+  * cogroup4  X
+  * cogroup5  X
+  * cogroup6  X
+  * cogroup7  X
+  * cogroup8  X
+  * collectAsMap  X
+  * combineByKey0  X
+  * combineByKey1  X
+  * combineByKey2  X
+  * combineByKey3  X
+  * countApproxDistinctByKey0  X
+  * countApproxDistinctByKey1  X
+  * countApproxDistinctByKey2  X
+  * countByKey  X
+  * countByKeyApprox  X
   * distinct  X
-  * distinctwithNumPartitions   
+  * filter  X
+  * first  X
+  * flatMapValues  X
+  * foldByKey0  X
+  * foldByKey1  X
+  * foldByKey2  X
+  * fullOuterJoin0  X
+  * fullOuterJoin1  X
+  * fullOuterJoin2  X
+  * groupByKey0  X
+  * groupByKey1  X
+  * groupByKey2  X
+  * groupWith0  X
+  * groupWith1  X
+  * groupWith2  X
+  * intersection  X
+  * join0  X
+  * join1  X
+  * join2  X
+  * keys  X
+  * leftOuterJoin0  X
+  * leftOuterJoin1  X
+  * leftOuterJoin2  X
+  * lookup  X
+  * mapValues  X
+  * partitionBy  X
+  * persist  X
+  * reduceByKey0  X
+  * reduceByKey1  X
+  * reduceByKey2  X
+  * reduceByKeyLocally  X
+  * repartition  X
+  * repartitionAndSortWithinPartitions  X
+  * rightOuterJoin0  X
+  * rightOuterJoin1  X
+  * rightOuterJoin2  X
+  * sample  X
+  * sampleByKey  X
+  * sampleByKeyExact  X
+  * saveAsHadoopDataset  X
+  * saveAsHadoopFile0  X
+  * saveAsHadoopFile1  X
+  * saveAsHadoopFile2  X
+  * saveAsNewAPIHadoopDataset  X
+  * saveAsNewAPIHadoopFile  X
+  * saveAsNewAPIHadoopFilewithConf  X
+  * setName  X
+  * sortByKey0  X
+  * sortByKey1  X
+  * sortByKey2  X
+  * sortByKey3  X
+  * sortByKey4  X
+  * sortByKey5  X
+  * subtract0  X
+  * subtract1  X
+  * subtract2  X
+  * subtractByKey0  X
+  * subtractByKey1  X
+  * subtractByKey2  X
+  * union  X
+  * unpersist  X
+  * values  X
+  * wrapRDD  X
+* org.apache.spark.api.java.JavaRDD   1 constructor(s) 
+  * cache  X
+  * coalesce  X
+  * distinct  X
   * filter  X
   * intersection  X
   * persist  X
   * randomSplit  X
-  * randomSplitwithSeed   
   * repartition  X
   * sample  X
-  * samplewithSeed   
   * setName  X
   * sortBy  X
   * subtract0   
@@ -320,10 +302,9 @@ a implemented function name does not match the generated name,  or where the fun
   * toString  X
   * union  X
   * unpersist  X
-  * unpersistwithBlocking   
   * wrapRDD   
-* org.apache.spark.api.java.JavaSparkContext   8 constructor(s)
-  * accumulable   
+* org.apache.spark.api.java.JavaSparkContext   8 constructor(s) 
+  * accumulable  X
   * accumulablewithParam   
   * accumulator0   
   * accumulator1   
@@ -333,9 +314,8 @@ a implemented function name does not match the generated name,  or where the fun
   * accumulator5   
   * addFile  X
   * addJar  X
-  * appName   
+  * appName  X
   * binaryFiles   
-  * binaryFileswithMinPartitions   
   * binaryRecords   
   * broadcast  X
   * cancelAllJobs   
@@ -343,82 +323,71 @@ a implemented function name does not match the generated name,  or where the fun
   * clearCallSite   
   * clearFiles   
   * clearJars   
-  * clearJobGroup   
+  * clearJobGroup  X
   * close   
   * defaultMinPartitions   
   * defaultParallelism   
   * doubleAccumulator   
-  * doubleAccumulatorwithName   
   * emptyRDD   
   * getCheckpointDir   
-  * getConf   
-  * getLocalProperty   
+  * getConf  X
+  * getLocalProperty  X
   * getSparkHome   
   * hadoopConfiguration   
   * hadoopFile   
-  * hadoopFilewithMinPartitions   
   * hadoopRDD   
-  * hadoopRDDwithMinPartitions   
-  * intAccumulator   
-  * intAccumulatorwithName   
-  * isLocal   
-  * jars   
-  * master   
+  * intAccumulator  X
+  * isLocal  X
+  * jars  X
+  * master  X
   * newAPIHadoopFile   
   * newAPIHadoopRDD   
   * objectFile   
-  * objectFilewithMinPartitions   
   * parallelize  X
   * parallelizeDoubles   
-  * parallelizeDoubleswithNumSlices   
-  * parallelizePairs   
-  * parallelizePairswithNumSlices   
-  * parallelizewithNumSlices   
+  * parallelizePairs  X
   * sequenceFile   
-  * sequenceFilewithMinPartitions   
   * setCallSite   
-  * setCheckpointDir   
-  * setJobGroup   
-  * setJobGroupwithInterruptOnCancel   
-  * setLocalProperty   
-  * setLogLevel   
+  * setCheckpointDir  X
+  * setJobGroup  X
+  * setLocalProperty  X
+  * setLogLevel  X
   * sparkUser   
   * startTime   
-  * statusTracker   
+  * statusTracker  X
   * stop  X
   * textFile  X
-  * textFilewithMinPartitions   
   * union0   
   * union1   
   * union2   
-  * version   
-  * wholeTextFiles   
-  * wholeTextFileswithMinPartitions   
-* org.apache.spark.api.java.JavaSparkStatusTracker   0 constructor(s)
-  * getActiveJobIds   
-  * getActiveStageIds   
-  * getJobIdsForGroup   
-  * getJobInfo   
-  * getStageInfo   
-* org.apache.spark.broadcast.Broadcast   1 constructor(s)
+  * version  X
+  * wholeTextFiles  X
+* org.apache.spark.api.java.JavaSparkStatusTracker   0 constructor(s) 
+  * getActiveJobIds  X
+  * getActiveStageIds  X
+  * getJobIdsForGroup  X
+  * getJobInfo  X
+  * getStageInfo  X
+* org.apache.spark.broadcast.Broadcast   1 constructor(s) 
   * destroy   
   * toString   
   * unpersist   
-  * unpersistwithBlocking   
   * value   
-* org.apache.spark.ml.Pipeline   2 constructor(s)
+* org.apache.spark.ml.Pipeline   2 constructor(s) 
   * copy   
   * fit   
   * getStages   
   * setStages   
   * transformSchema   
   * validateParams   
-* org.apache.spark.ml.PipelineModel   0 constructor(s)
+  * write   
+* org.apache.spark.ml.PipelineModel   0 constructor(s) 
   * copy   
   * transform   
   * transformSchema   
   * validateParams   
-* org.apache.spark.ml.classification.LogisticRegression   2 constructor(s)
+  * write   
+* org.apache.spark.ml.classification.LogisticRegression   2 constructor(s) 
   * copy   
   * getThreshold   
   * getThresholds   
@@ -430,7 +399,8 @@ a implemented function name does not match the generated name,  or where the fun
   * setThreshold   
   * setThresholds   
   * setTol   
-* org.apache.spark.ml.evaluation.BinaryClassificationEvaluator   2 constructor(s)
+  * setWeightCol   
+* org.apache.spark.ml.evaluation.BinaryClassificationEvaluator   2 constructor(s) 
   * copy   
   * evaluate   
   * getMetricName   
@@ -438,7 +408,7 @@ a implemented function name does not match the generated name,  or where the fun
   * setLabelCol   
   * setMetricName   
   * setRawPredictionCol   
-* org.apache.spark.ml.feature.CountVectorizer   2 constructor(s)
+* org.apache.spark.ml.feature.CountVectorizer   2 constructor(s) 
   * copy   
   * fit   
   * setInputCol   
@@ -447,16 +417,17 @@ a implemented function name does not match the generated name,  or where the fun
   * setOutputCol   
   * setVocabSize   
   * transformSchema   
-* org.apache.spark.ml.feature.CountVectorizerModel   2 constructor(s)
+* org.apache.spark.ml.feature.CountVectorizerModel   2 constructor(s) 
   * copy   
   * setInputCol   
   * setMinTF   
   * setOutputCol   
   * transform   
   * transformSchema   
-* org.apache.spark.ml.feature.Tokenizer   2 constructor(s)
+  * write   
+* org.apache.spark.ml.feature.Tokenizer   2 constructor(s) 
   * copy   
-* org.apache.spark.ml.param.ParamMap   1 constructor(s)
+* org.apache.spark.ml.param.ParamMap   1 constructor(s) 
   * $plus$plus   
   * $plus$plus$eq   
   * apply   
@@ -471,7 +442,9 @@ a implemented function name does not match the generated name,  or where the fun
   * size   
   * toSeq   
   * toString   
-* org.apache.spark.ml.tuning.CrossValidator   2 constructor(s)
+* org.apache.spark.ml.param.ParamPair   1 constructor(s) 
+
+* org.apache.spark.ml.tuning.CrossValidator   2 constructor(s) 
   * copy   
   * fit   
   * setEstimator   
@@ -480,22 +453,32 @@ a implemented function name does not match the generated name,  or where the fun
   * setNumFolds   
   * transformSchema   
   * validateParams   
-* org.apache.spark.ml.tuning.CrossValidatorModel   0 constructor(s)
+  * write   
+* org.apache.spark.ml.tuning.CrossValidatorModel   0 constructor(s) 
   * copy   
   * transform   
   * transformSchema   
   * validateParams   
-* org.apache.spark.ml.tuning.ParamGridBuilder   1 constructor(s)
+  * write   
+* org.apache.spark.ml.tuning.ParamGridBuilder   1 constructor(s) 
   * addGrid0   
   * addGrid1   
   * addGrid2   
   * addGrid3   
   * addGrid4   
   * addGrid5   
-  * baseOnwith<repeated>   
   * baseOnwithParamMap   
+  * baseOnwithParamPair   
   * build   
-* org.apache.spark.mllib.clustering.KMeans   1 constructor(s)
+* org.apache.spark.ml.util.MLWritable   0 constructor(s) 
+  * $init$   
+  * save   
+  * write   
+* org.apache.spark.ml.util.MLWriter   1 constructor(s) 
+  * context   
+  * overwrite   
+  * save   
+* org.apache.spark.mllib.clustering.KMeans   1 constructor(s) 
   * getEpsilon   
   * getInitializationMode   
   * getInitializationSteps   
@@ -512,82 +495,89 @@ a implemented function name does not match the generated name,  or where the fun
   * setMaxIterations   
   * setRuns   
   * setSeed   
-* org.apache.spark.mllib.clustering.KMeansModel   2 constructor(s)
+* org.apache.spark.mllib.clustering.KMeansModel   2 constructor(s) 
   * computeCost   
   * k   
   * predict0   
   * predict1   
   * predict2   
   * save   
-* org.apache.spark.mllib.feature.HashingTF   2 constructor(s)
+* org.apache.spark.mllib.feature.HashingTF   2 constructor(s) 
   * indexOf   
   * transform0   
   * transform1   
   * transform2   
   * transform3   
-* org.apache.spark.mllib.feature.IDF   2 constructor(s)
+* org.apache.spark.mllib.feature.IDF   2 constructor(s) 
   * fitwithJavaRDD   
   * fitwithRDD   
-* org.apache.spark.mllib.feature.IDFModel   0 constructor(s)
+* org.apache.spark.mllib.feature.IDFModel   0 constructor(s) 
   * transform0   
   * transform1   
   * transform2   
-* org.apache.spark.mllib.feature.Word2Vec   1 constructor(s)
+* org.apache.spark.mllib.feature.Word2Vec   1 constructor(s) 
   * fitwithJavaRDD   
   * fitwithRDD   
-  * setLearningRate   
-  * setMinCount   
-  * setNumIterations   
-  * setNumPartitions   
-  * setSeed   
-  * setVectorSize   
-* org.apache.spark.mllib.feature.Word2VecModel   1 constructor(s)
-  * findSynonymswithnumber   
-  * getVectors   
-  * save   
-  * transform   
-* org.apache.spark.mllib.fpm.FPGrowth   1 constructor(s)
+  * setLearningRate  X
+  * setMinCount  X
+  * setNumIterations  X
+  * setNumPartitions  X
+  * setSeed  X
+  * setVectorSize  X
+  * setWindowSize  X
+* org.apache.spark.mllib.feature.Word2VecModel   1 constructor(s) 
+  * findSynonymswithnumber  X
+  * getVectors  X
+  * save  X
+  * transform  X
+* org.apache.spark.mllib.fpm.FPGrowth   1 constructor(s) 
   * runwithJavaRDD   
   * runwithRDD   
-  * setMinSupport   
-  * setNumPartitions   
-* org.apache.spark.mllib.fpm.FPGrowthModel   1 constructor(s)
-  * generateAssociationRules   
-* org.apache.spark.mllib.linalg.DenseVector   1 constructor(s)
-  * apply   
-  * argmax   
-  * copy   
-  * hashCode   
-  * numActives   
-  * numNonzeros   
-  * size   
+  * setMinSupport  X
+  * setNumPartitions  X
+* org.apache.spark.mllib.fpm.FPGrowthModel   1 constructor(s) 
+  * generateAssociationRules  X
+* org.apache.spark.mllib.linalg.DenseVector   1 constructor(s) 
+  * apply  X
+  * argmax  X
+  * copy  X
+  * foreachActive  X
+  * hashCode  X
+  * numActives  X
+  * numNonzeros  X
+  * size  X
   * toArray  X
-  * toSparse   
-  * toString   
-* org.apache.spark.mllib.linalg.SparseVector   1 constructor(s)
-  * argmax   
-  * copy   
-  * hashCode   
-  * numActives   
-  * numNonzeros   
-  * toArray   
-  * toSparse   
-  * toString   
-* org.apache.spark.mllib.linalg.Vector   0 constructor(s)
+  * toJson  X
+  * toSparse  X
+  * toString  X
+* org.apache.spark.mllib.linalg.SparseVector   1 constructor(s) 
+  * argmax  X
+  * copy  X
+  * foreachActive  X
+  * hashCode  X
+  * numActives  X
+  * numNonzeros  X
+  * toArray  X
+  * toJson  X
+  * toSparse  X
+  * toString  X
+* org.apache.spark.mllib.linalg.Vector   0 constructor(s) 
   * $init$   
-  * apply   
-  * argmax   
-  * compressed   
-  * copy   
-  * equals   
-  * hashCode   
-  * numActives   
-  * numNonzeros   
-  * size   
+  * apply  X
+  * argmax  X
+  * compressed  X
+  * copy  X
+  * equals  X
+  * foreachActive  X
+  * hashCode  X
+  * numActives  X
+  * numNonzeros  X
+  * size  X
   * toArray  X
-  * toDense   
-  * toSparse   
-* org.apache.spark.mllib.recommendation.ALS_static   1 constructor(s)
+  * toDense  X
+  * toJson  X
+  * toSparse  X
+* org.apache.spark.mllib.recommendation.ALS_static   1 constructor(s) 
   * train0   
   * train1   
   * train2   
@@ -596,40 +586,42 @@ a implemented function name does not match the generated name,  or where the fun
   * trainImplicit1   
   * trainImplicit2   
   * trainImplicit3   
-* org.apache.spark.mllib.recommendation.MatrixFactorizationModel   1 constructor(s)
-  * predict0   
-  * predict1   
-  * predict2   
-  * recommendProducts   
-  * recommendProductsForUsers   
-  * recommendUsers   
-  * recommendUsersForProducts   
-  * save   
-* org.apache.spark.mllib.tree.DecisionTree_static   1 constructor(s)
+* org.apache.spark.mllib.recommendation.MatrixFactorizationModel   1 constructor(s) 
+  * predict0  X
+  * predict1  X
+  * predict2  X
+  * recommendProducts  X
+  * recommendProductsForUsers  X
+  * recommendUsers  X
+  * recommendUsersForProducts  X
+  * save  X
+* org.apache.spark.mllib.recommendation.Rating   1 constructor(s) 
+
+* org.apache.spark.mllib.tree.DecisionTree_static   1 constructor(s) 
   * train0   
   * train1   
   * train2   
   * train3   
   * trainClassifierwithnumber   
   * trainRegressorwithnumber   
-* org.apache.spark.mllib.tree.configuration.Strategy   2 constructor(s)
-  * copy   
-  * isMulticlassClassification   
-  * isMulticlassWithCategoricalFeatures   
-  * setAlgo   
-  * setCategoricalFeaturesInfo   
-* org.apache.spark.mllib.tree.impurity.Impurity   0 constructor(s)
+* org.apache.spark.mllib.tree.configuration.Strategy   2 constructor(s) 
+  * copy  X
+  * isMulticlassClassification  X
+  * isMulticlassWithCategoricalFeatures  X
+  * setAlgo  X
+  * setCategoricalFeaturesInfo  X
+* org.apache.spark.mllib.tree.impurity.Impurity   0 constructor(s) 
 
-* org.apache.spark.mllib.tree.model.DecisionTreeModel   1 constructor(s)
-  * depth   
-  * numNodes   
+* org.apache.spark.mllib.tree.model.DecisionTreeModel   1 constructor(s) 
+  * depth  X
+  * numNodes  X
   * predict0   
   * predict1   
   * predict2   
-  * save   
-  * toDebugString   
-  * toString   
-* org.apache.spark.partial.PartialResult   1 constructor(s)
+  * save  X
+  * toDebugString  X
+  * toString  X
+* org.apache.spark.partial.PartialResult   1 constructor(s) 
   * getFinalValue  X
   * initialValue  X
   * isInitialValueFinal  X
@@ -637,7 +629,7 @@ a implemented function name does not match the generated name,  or where the fun
   * onComplete  X
   * onFail  X
   * toString  X
-* org.apache.spark.rdd.RDD   2 constructor(s)
+* org.apache.spark.rdd.RDD   2 constructor(s) 
   * $plus$plus   
   * aggregate  X
   * cache  X
@@ -645,7 +637,6 @@ a implemented function name does not match the generated name,  or where the fun
   * checkpoint  X
   * coalesce  X
   * collect  X
-  * collectwithF  X
   * context  X
   * count  X
   * countApprox  X
@@ -655,7 +646,6 @@ a implemented function name does not match the generated name,  or where the fun
   * countByValueApprox  X
   * dependencies  X
   * distinct  X
-  * distinctwithNumPartitions   
   * filter  X
   * filterWith  X
   * first  X
@@ -666,6 +656,7 @@ a implemented function name does not match the generated name,  or where the fun
   * foreachPartition  X
   * foreachWith  X
   * getCheckpointFile  X
+  * getNumPartitions   
   * getStorageLevel  X
   * glom  X
   * groupBy0   
@@ -688,7 +679,6 @@ a implemented function name does not match the generated name,  or where the fun
   * min  X
   * partitions   
   * persist  X
-  * persistwithNewLevel   
   * pipe0   
   * pipe1   
   * pipe2   
@@ -699,7 +689,6 @@ a implemented function name does not match the generated name,  or where the fun
   * sample  X
   * saveAsObjectFile  X
   * saveAsTextFile  X
-  * saveAsTextFilewithCodec  X
   * setName  X
   * sortBy  X
   * sparkContext  X
@@ -728,7 +717,7 @@ a implemented function name does not match the generated name,  or where the fun
   * zipPartitions5   
   * zipWithIndex  X
   * zipWithUniqueId  X
-* org.apache.spark.sql.Column   2 constructor(s)
+* org.apache.spark.sql.Column   2 constructor(s) 
   * $amp$amp   
   * $bang$eq$eq   
   * $bar$bar   
@@ -751,6 +740,7 @@ a implemented function name does not match the generated name,  or where the fun
   * as2   
   * as3   
   * as4   
+  * as5   
   * asc  X
   * between  X
   * bitwiseAND  X
@@ -772,7 +762,6 @@ a implemented function name does not match the generated name,  or where the fun
   * getItem  X
   * gt  X
   * hashCode  X
-  * in  X
   * isNaN  X
   * isNotNull  X
   * isNull  X
@@ -797,14 +786,17 @@ a implemented function name does not match the generated name,  or where the fun
   * unary_$bang   
   * unary_$minus   
   * when  X
-* org.apache.spark.sql.DataFrame   1 constructor(s)
+* org.apache.spark.sql.DataFrame   1 constructor(s) 
   * agg0   
   * agg1   
   * agg2   
   * agg3   
+  * aliaswithSymbol   
+  * aliaswithstring   
   * apply  X
-  * aswithSymbol   
-  * aswithstring   
+  * as0   
+  * as1   
+  * as2   
   * cache  X
   * coalesce  X
   * col  X
@@ -824,9 +816,8 @@ a implemented function name does not match the generated name,  or where the fun
   * dtypes  X
   * except  X
   * explain  X
-  * explainwithExtended   
   * explode   
-  * explodewithOutputColumn   
+  * explodewithF   
   * filterwithColumn   
   * filterwithstring   
   * first  X
@@ -836,7 +827,6 @@ a implemented function name does not match the generated name,  or where the fun
   * groupBy  X
   * groupBywithCols   
   * head  X
-  * headwithN   
   * inputFiles  X
   * intersect  X
   * isLocal  X
@@ -846,6 +836,7 @@ a implemented function name does not match the generated name,  or where the fun
   * join2   
   * join3   
   * join4   
+  * join5   
   * limit  X
   * map  X
   * mapPartitions  X
@@ -853,16 +844,15 @@ a implemented function name does not match the generated name,  or where the fun
   * orderBy  X
   * orderBywithSortCols   
   * persist  X
-  * persistwithNewLevel   
   * printSchema  X
   * randomSplit  X
-  * randomSplitwithSeed   
   * registerTempTable  X
-  * repartition  X
+  * repartition0   
+  * repartition1   
+  * repartition2   
   * rollup  X
   * rollupwithCols   
   * sample  X
-  * samplewithSeed   
   * schema  X
   * select  X
   * selectExpr  X
@@ -872,23 +862,24 @@ a implemented function name does not match the generated name,  or where the fun
   * show2   
   * show3   
   * sort  X
+  * sortWithinPartitions   
+  * sortWithinPartitionswithSortCols   
   * sortwithSortCols   
-  * stat   
+  * stat  X
   * take  X
+  * takeAsList   
   * toDF  X
-  * toDFwithColNames   
   * toJSON  X
   * toJavaRDD   
-  * toString   
+  * transform   
   * unionAll  X
   * unpersist  X
-  * unpersistwithBlocking   
   * wherewithColumn   
   * wherewithstring   
   * withColumn  X
   * withColumnRenamed  X
   * write  X
-* org.apache.spark.sql.DataFrameNaFunctions   0 constructor(s)
+* org.apache.spark.sql.DataFrameNaFunctions   0 constructor(s) 
   * drop0   
   * drop1   
   * drop2   
@@ -910,48 +901,105 @@ a implemented function name does not match the generated name,  or where the fun
   * replace1   
   * replace2   
   * replace3   
-* org.apache.spark.sql.DataFrameReader   0 constructor(s)
-  * format   
+* org.apache.spark.sql.DataFrameReader   0 constructor(s) 
+  * format  X
   * jdbc0   
   * jdbc1   
   * jdbc2   
   * json0   
   * json1   
   * json2   
-  * load   
-  * loadwithPath   
-  * option   
+  * json3   
+  * load0   
+  * load1   
+  * load2   
+  * option  X
   * optionswithMap   
-  * orc   
+  * orc  X
   * parquet  X
-  * schema   
-  * table   
-* org.apache.spark.sql.DataFrameStatFunctions   0 constructor(s)
-  * corr   
-  * corrwithMethod   
-  * cov   
-  * crosstab   
+  * schema  X
+  * table  X
+  * text   
+* org.apache.spark.sql.DataFrameStatFunctions   0 constructor(s) 
+  * corr  X
+  * cov  X
+  * crosstab  X
   * freqItems0   
   * freqItems1   
   * freqItems2   
   * freqItems3   
   * sampleBywithnumber   
-* org.apache.spark.sql.DataFrameWriter   0 constructor(s)
-  * format   
-  * insertInto   
-  * jdbc   
-  * json   
+* org.apache.spark.sql.DataFrameWriter   0 constructor(s) 
+  * format  X
+  * insertInto  X
+  * jdbc  X
+  * json  X
   * modewithSaveMode   
   * modewithstring   
-  * option   
+  * option  X
   * optionswithMap   
-  * orc   
-  * parquet   
-  * partitionBy   
+  * orc  X
+  * parquet  X
+  * partitionBy  X
   * save   
   * saveAsTable  X
-  * savewithPath   
-* org.apache.spark.sql.GroupedData   0 constructor(s)
+  * text   
+* org.apache.spark.sql.Dataset   0 constructor(s) 
+  * as   
+  * cache   
+  * coalesce   
+  * collect   
+  * collectAsList   
+  * count   
+  * distinct   
+  * explain   
+  * filterwithFilterFunction   
+  * filterwithfunc   
+  * first   
+  * flatMap   
+  * flatMapwithEncoder   
+  * foreachPartitionwithForeachPartitionFunction   
+  * foreachPartitionwithfunc   
+  * foreachwithForeachFunction   
+  * foreachwithfunc   
+  * groupBy0   
+  * groupBy1   
+  * groupBy2   
+  * intersect   
+  * joinWith   
+  * map   
+  * mapPartitions   
+  * mapPartitionswithEncoder   
+  * mapwithEncoder   
+  * persist   
+  * printSchema   
+  * rdd   
+  * reducewithReduceFunction   
+  * reducewithfunc   
+  * repartition   
+  * sample   
+  * schema   
+  * select0   
+  * select1   
+  * select2   
+  * select3   
+  * select4   
+  * show0   
+  * show1   
+  * show2   
+  * show3   
+  * subtract   
+  * take   
+  * takeAsList   
+  * toDF   
+  * toDS   
+  * transform   
+  * union   
+  * unpersist   
+* org.apache.spark.sql.Encoder   0 constructor(s) 
+  * clsTag   
+  * schema   
+* org.apache.spark.sql.GroupedData   0 constructor(s) 
   * agg0   
   * agg1   
   * agg2   
@@ -961,47 +1009,235 @@ a implemented function name does not match the generated name,  or where the fun
   * max  X
   * mean  X
   * min  X
+  * pivot0   
+  * pivot1   
+  * pivot2   
   * sum  X
-* org.apache.spark.sql.SQLContext   2 constructor(s)
-  * baseRelationToDataFrame   
-  * cacheTable   
-  * clearCache   
+* org.apache.spark.sql.GroupedDataset   0 constructor(s) 
+  * agg0   
+  * agg1   
+  * agg2   
+  * agg3   
+  * cogroup   
+  * cogroupwithEncoder   
+  * count   
+  * flatMapGroups   
+  * flatMapGroupswithEncoder   
+  * keyAs   
+  * keys   
+  * mapGroups   
+  * mapGroupswithEncoder   
+  * reducewithReduceFunction   
+  * reducewithfunc   
+* org.apache.spark.sql.Row   0 constructor(s) 
+  * $init$   
+  * anyNull  X
+  * apply  X
+  * copy  X
+  * equals  X
+  * fieldIndex  X
+  * get  X
+  * getAswithnumber   
+  * getAswithstring   
+  * getBoolean  X
+  * getByte  X
+  * getDate  X
+  * getDecimal  X
+  * getDouble  X
+  * getFloat  X
+  * getInt  X
+  * getJavaMap   
+  * getList   
+  * getLong  X
+  * getMap   
+  * getSeq   
+  * getShort  X
+  * getString  X
+  * getStruct  X
+  * getTimestamp  X
+  * getValuesMap   
+  * hashCode  X
+  * isNullAt  X
+  * length  X
+  * mkString0   
+  * mkString1   
+  * mkString2   
+  * schema  X
+  * size  X
+  * toSeq   
+  * toString  X
+* org.apache.spark.sql.SQLContext   2 constructor(s) 
+  * baseRelationToDataFrame  X
+  * cacheTable  X
+  * clearCache  X
   * createDataFrame0   
   * createDataFrame1   
   * createDataFrame2   
   * createDataFrame3   
+  * createDataFrame4   
+  * createDataset0   
+  * createDataset1   
+  * createDataset2   
   * createExternalTable0   
   * createExternalTable1   
   * createExternalTable2   
   * createExternalTable3   
   * createExternalTable4   
   * createExternalTable5   
-  * dropTempTable   
-  * getAllConfs   
-  * getConf   
-  * getConfwithDefaultValue   
-  * isCached   
+  * dropTempTable  X
+  * getAllConfs  X
+  * getConf  X
+  * isCached  X
+  * newSession   
   * range0   
   * range1   
   * range2   
   * read  X
-  * setConf   
+  * setConf  X
   * setConfwithValue   
   * sql  X
   * table  X
-  * tableNames   
-  * tableNameswithDatabaseName   
-  * tables   
-  * tableswithDatabaseName   
-  * uncacheTable   
-* org.apache.spark.sql.expressions.WindowSpec   0 constructor(s)
-  * orderBy   
-  * orderBywithColNames   
-  * partitionBy   
-  * partitionBywithColNames   
-  * rangeBetween   
-  * rowsBetween   
-* org.apache.spark.streaming.Duration   1 constructor(s)
+  * tableNames  X
+  * tables  X
+  * uncacheTable  X
+* org.apache.spark.sql.TypedColumn   1 constructor(s) 
+
+* org.apache.spark.sql.catalyst.analysis.TypeCheckResult   0 constructor(s) 
+  * $init$   
+  * isFailure   
+  * isSuccess   
+* org.apache.spark.sql.catalyst.encoders.ExpressionEncoder   1 constructor(s) 
+  * assertUnresolved   
+  * bind   
+  * fromRow   
+  * resolve   
+  * shift   
+  * toRow   
+  * toString   
+* org.apache.spark.sql.catalyst.expressions.Attribute   1 constructor(s) 
+  * newInstance   
+  * references   
+  * toAttribute   
+  * withName   
+  * withNullability   
+  * withQualifiers   
+* org.apache.spark.sql.catalyst.expressions.AttributeSet   0 constructor(s) 
+  * $minus   
+  * $minus$minus   
+  * $plus   
+  * $plus$plus   
+  * contains   
+  * equals   
+  * filter   
+  * foreach   
+  * intersect   
+  * isEmpty   
+  * iterator   
+  * subsetOf   
+  * toSeq   
+  * toString   
+* org.apache.spark.sql.catalyst.expressions.ExprId   1 constructor(s) 
+
+* org.apache.spark.sql.catalyst.expressions.Expression   1 constructor(s) 
+  * checkInputDataTypes   
+  * childrenResolved   
+  * dataType   
+  * deterministic   
+  * eval   
+  * foldable   
+  * gen   
+  * nullable   
+  * prettyName   
+  * prettyString   
+  * references   
+  * semanticEquals   
+  * semanticHash   
+  * simpleString   
+  * toString   
+* org.apache.spark.sql.catalyst.expressions.LeafExpression   1 constructor(s) 
+  * children   
+* org.apache.spark.sql.catalyst.expressions.NamedExpression   0 constructor(s) 
+  * $init$   
+  * exprId   
+  * foldable   
+  * metadata   
+  * name   
+  * qualifiedName   
+  * qualifiers   
+  * toAttribute   
+* org.apache.spark.sql.catalyst.expressions.WindowSpec   0 constructor(s) 
+
+* org.apache.spark.sql.catalyst.expressions.codegen.CodeGenContext   1 constructor(s) 
+  * addMutableState   
+  * addNewFunction   
+  * boxedTypewithDataType   
+  * boxedTypewithstring   
+  * defaultValuewithDataType   
+  * defaultValuewithstring   
+  * freshName   
+  * genComp   
+  * genEqual   
+  * genGreater   
+  * generateExpressions   
+  * getValue   
+  * isPrimitiveTypewithDataType   
+  * isPrimitiveTypewithstring   
+  * javaType   
+  * primitiveTypeNamewithDataType   
+  * primitiveTypeNamewithstring   
+  * setColumn   
+  * splitExpressions   
+* org.apache.spark.sql.catalyst.expressions.codegen.GeneratedExpressionCode   1 constructor(s) 
+
+* org.apache.spark.sql.catalyst.plans.QueryPlan   1 constructor(s) 
+  * expressions   
+  * inputSet   
+  * missingInput   
+  * output   
+  * outputSet   
+  * printSchema   
+  * references   
+  * schemaString   
+  * simpleString   
+  * transformAllExpressions   
+  * transformExpressions   
+  * transformExpressionsDown   
+  * transformExpressionsUp   
+* org.apache.spark.sql.catalyst.plans.logical.LogicalPlan   1 constructor(s) 
+  * analyzed   
+  * childrenResolved   
+  * resolve   
+  * resolveChildren   
+  * resolveExpressions   
+  * resolveOperators   
+  * resolveQuoted   
+  * sameResult   
+  * statistics   
+* org.apache.spark.sql.catalyst.trees.TreeNode   1 constructor(s) 
+  * apply   
+  * argString   
+  * asCode   
+  * children   
+  * collect   
+  * collectFirst   
+  * fastEquals   
+  * find   
+  * flatMap   
+  * foreach   
+  * foreachUp   
+  * makeCopy   
+  * map   
+  * mapChildren   
+  * nodeName   
+  * numberedTreeString   
+  * simpleString   
+  * toString   
+  * transform   
+  * transformDown   
+  * transformUp   
+  * treeString   
+  * withNewChildren   
+* org.apache.spark.streaming.Duration   1 constructor(s) 
   * $div   
   * $greater   
   * $greater$eq   
@@ -1026,7 +1262,13 @@ a implemented function name does not match the generated name,  or where the fun
   * times  X
   * toFormattedString   
   * toString   
-* org.apache.spark.streaming.StreamingContext   6 constructor(s)
+* org.apache.spark.streaming.StateSpec   1 constructor(s) 
+  * initialStatewithJavaPairRDD   
+  * initialStatewithRDD   
+  * numPartitions   
+  * partitioner   
+  * timeout   
+* org.apache.spark.streaming.StreamingContext   6 constructor(s) 
   * actorStream   
   * addStreamingListener   
   * awaitTermination  X
@@ -1037,7 +1279,6 @@ a implemented function name does not match the generated name,  or where the fun
   * fileStream1   
   * fileStream2   
   * queueStream   
-  * queueStreamwithDefaultRDD   
   * rawSocketStream   
   * receiverStream   
   * remember   
@@ -1046,11 +1287,10 @@ a implemented function name does not match the generated name,  or where the fun
   * sparkContext   
   * start  X
   * stop  X
-  * stopwithStopGracefully   
   * textFileStream   
   * transform   
   * union   
-* org.apache.spark.streaming.Time   1 constructor(s)
+* org.apache.spark.streaming.Time   1 constructor(s) 
   * $greater   
   * $greater$eq   
   * $less   
@@ -1059,7 +1299,6 @@ a implemented function name does not match the generated name,  or where the fun
   * $minuswithTime   
   * $plus   
   * floor  X
-  * floorwithZeroTime   
   * greater  X
   * greaterEq  X
   * isMultipleOf  X
@@ -1074,26 +1313,25 @@ a implemented function name does not match the generated name,  or where the fun
   * to  X
   * toString  X
   * until  X
-* org.apache.spark.streaming.api.java.JavaDStream   1 constructor(s)
+* org.apache.spark.streaming.api.java.JavaDStream   1 constructor(s) 
   * cache  X
   * compute  X
   * filter  X
   * persist  X
-  * persistwithStorageLevel   
   * repartition  X
   * union  X
   * window  X
-  * windowwithSlideDuration   
   * wrapRDD   
-* org.apache.spark.streaming.api.java.JavaInputDStream   1 constructor(s)
+* org.apache.spark.streaming.api.java.JavaInputDStream   1 constructor(s) 
 
-* org.apache.spark.streaming.api.java.JavaPairDStream   1 constructor(s)
+* org.apache.spark.streaming.api.java.JavaMapWithStateDStream   0 constructor(s) 
+  * stateSnapshots   
+* org.apache.spark.streaming.api.java.JavaPairDStream   1 constructor(s) 
   * cache   
   * cogroup0   
   * cogroup1   
   * cogroup2   
   * combineByKey   
-  * combineByKeywithMapSideCombine   
   * compute   
   * filter   
   * flatMapValues   
@@ -1114,8 +1352,8 @@ a implemented function name does not match the generated name,  or where the fun
   * leftOuterJoin1   
   * leftOuterJoin2   
   * mapValues   
+  * mapWithState   
   * persist   
-  * persistwithStorageLevel   
   * reduceByKey0   
   * reduceByKey1   
   * reduceByKey2   
@@ -1143,13 +1381,12 @@ a implemented function name does not match the generated name,  or where the fun
   * updateStateByKey2   
   * updateStateByKey3   
   * window   
-  * windowwithSlideDuration   
   * wrapRDD   
-* org.apache.spark.streaming.api.java.JavaPairInputDStream   1 constructor(s)
+* org.apache.spark.streaming.api.java.JavaPairInputDStream   1 constructor(s) 
 
-* org.apache.spark.streaming.api.java.JavaReceiverInputDStream   1 constructor(s)
+* org.apache.spark.streaming.api.java.JavaReceiverInputDStream   1 constructor(s) 
 
-* org.apache.spark.streaming.api.java.JavaStreamingContext   9 constructor(s)
+* org.apache.spark.streaming.api.java.JavaStreamingContext   9 constructor(s) 
   * actorStream0   
   * actorStream1   
   * actorStream2   
@@ -1166,12 +1403,10 @@ a implemented function name does not match the generated name,  or where the fun
   * queueStream1   
   * queueStream2   
   * rawSocketStream   
-  * rawSocketStreamwithStorageLevel   
   * receiverStream   
   * remember   
   * socketStream   
   * socketTextStream  X
-  * socketTextStreamwithStorageLevel   
   * start  X
   * stop0   
   * stop1   
@@ -1180,7 +1415,7 @@ a implemented function name does not match the generated name,  or where the fun
   * transform   
   * transformToPair   
   * unionwithJList   
-* org.apache.spark.streaming.dstream.DStream   1 constructor(s)
+* org.apache.spark.streaming.dstream.DStream   1 constructor(s) 
   * cache  X
   * checkpoint  X
   * compute  X
@@ -1197,9 +1432,7 @@ a implemented function name does not match the generated name,  or where the fun
   * map  X
   * mapPartitions  X
   * persist  X
-  * persistwithLevel   
   * print  X
-  * printwithNum   
   * reduce   
   * reduceByWindow   
   * reduceByWindowwithSlideDuration   
@@ -1213,14 +1446,15 @@ a implemented function name does not match the generated name,  or where the fun
   * transformwithfunc   
   * union  X
   * window  X
-  * windowwithSlideDuration   
-* org.apache.spark.streaming.dstream.InputDStream   1 constructor(s)
+* org.apache.spark.streaming.dstream.InputDStream   1 constructor(s) 
   * dependencies   
   * slideDuration   
   * start   
   * stop   
-* org.apache.spark.streaming.dstream.ReceiverInputDStream   1 constructor(s)
+* org.apache.spark.streaming.dstream.ReceiverInputDStream   1 constructor(s) 
   * compute   
   * getReceiver   
   * start   
   * stop   
+
+
