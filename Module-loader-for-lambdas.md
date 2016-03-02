@@ -89,3 +89,26 @@ Note: There is an error that is encountered on the 'parsedData.take(5)' in the l
 
 Note2: **_If we go this route we will still need to make sure all of our modules properly require their dependencies and use module.exports_**
 
+##### Route that is working E2E:
+Both [simple](https://github.com/EclairJS/eclairjs-nashorn/blob/lambdaRequire/examples/simple_lambda_require.js) and [linearregression](https://github.com/EclairJS/eclairjs-nashorn/blob/lambdaRequire/examples/mllib/linearregressiontest.js) requires bound to lambda functions are working with a slight modification to the above 3rd proposal.  The route to get it working is the following:
+
+1. Pulled in Brian's work that does serialization of args and invocation of lambda functions all on JS side.
+2. Still supplying our own 'require'
+ - This is still being done using [jvm-npm](https://github.com/nodyn/jvm-npm.git) but with a few minor modifications.
+ - Using 'Module' to keep track of module body, name and exports. Returning entire module on require.  
+ - Keeping track of required modules with [Utils.addRequiredFile](https://github.com/EclairJS/eclairjs-nashorn/blob/lambdaRequire/src/main/resources/Utils.js)
+ - Dependency modules (e.g. LabeledPoint needs to require JavaWrapper) are correctly being added to list of required files when parent required file is being read in (e.g. JavaWrapper is added in Utils when added 'require' is encountered upon reading in LabeledPoint). **_Still need to pass dependencies to lambda function - right now they are still in SparkBootstrap - Need to go through and make sure all dependencies are properly 'required'_**
+3. Using argBinding of modules to lambda functions as originally proposed.
+ - In evaluating argBindings if it's discovered that arg is a module by consulting [Utils.isRequiredFile](https://github.com/EclairJS/eclairjs-nashorn/blob/lambdaRequire/src/main/resources/Utils.js) it is serialized in [Serialize.jsModule(https://github.com/EclairJS/eclairjs-nashorn/blob/lambdaRequire/src/main/resources/Serialize.js)]() by doing an 'eval' on the module body to get the JS code into the Nashorn JavaScript engine for the current worker node and then it's exports are returned from the serialization function to be passed as args to lambda function (this actually seems to be working decently).
+4. To fix 'parsedData.take(5)' in the linearregression.js example had to slightly modify RDD.take() to call Serialize.javaToJs(value) on the JSList and let Serialize.javaToJs Serialize each individual element in the list (e.g. do it all in Serialize function).
+5. Had to add TypeError exception check in Serialize.javaSparkObject() such that if we have a case for a lambda like:
+```javascript
+var valuesAndPreds = parsedData.mapToPair(function(lp, linearRegressionModel, delta) {
+    <function body>
+}, [linearRegressionModel, delta]);
+```
+where the first argument is the data for the function that is an instance of a class for which we have a 'require' for the module (such is the case in the example where 'lp' is of type LabeledPoint).  The lambda would not have the LabeledPoint as an available class at the time of evaluation in javaSparkObject() even if it was a bound module argument (that would get evaluated after the 'lp' argument) so had to add check for TypeError exception when we try and do a 'new' on the Spark class.
+6. In order to get 'dependency requires' working (for example LabeledPoint is dependent on JavaWrapper which in turn is dependent on Logger) had to add to Utils.addRequiredFile such that when a module is encountered that has a parent (e.g. it's in the dependency chain) it is loaded into the Nashorn ScriptEngin so it is available to the parent module when it is evaluated.  This seems to be working nicely even for a 3-level deep dependency chain.
+
+Note: **_Given #6 above have to go through all of our Spark wrapper objects and make sure all of our modules properly require their dependencies and use module.exports_**
+
