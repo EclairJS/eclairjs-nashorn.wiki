@@ -95,7 +95,8 @@ Both [simple](https://github.com/EclairJS/eclairjs-nashorn/blob/lambdaRequire/ex
 1. Pulled in Brian's work that does serialization of args and invocation of lambda functions all on JS side.
 2. Still supplying our own 'require'
  - This is still being done using [jvm-npm](https://github.com/nodyn/jvm-npm.git) but with a few minor modifications.
- - Using 'Module' to keep track of module body, name and exports. Returning entire module on require.  
+ - Using 'Module' to keep track of module body, name and exports. Returning entire module on require.
+ - Verified EclairJS modules are getting loaded out of EclaisJS JAR and not off file system.
  - Keeping track of required modules with [Utils.addRequiredFile](https://github.com/EclairJS/eclairjs-nashorn/blob/lambdaRequire/src/main/resources/Utils.js)
  - Dependency modules (e.g. LabeledPoint needs to require JavaWrapper) are correctly being added to list of required files when parent required file is being read in (e.g. JavaWrapper is added in Utils when added 'require' is encountered upon reading in LabeledPoint). **_Still need to pass dependencies to lambda function - right now they are still in SparkBootstrap - Need to go through and make sure all dependencies are properly 'required'_**
 3. Using argBinding of modules to lambda functions as originally proposed.
