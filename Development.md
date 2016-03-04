@@ -36,3 +36,6 @@ The list of what is yet to be implemented is [here](Implementation-scorecard)
 
 ## Architectural Design Proposals
 * [Module loader for lambda functions running on worker nodes](Module-loader-for-lambdas)
+
+## Performance
+* [Current Performance](current-performance)
