@@ -47,7 +47,7 @@ print("take 5 = " + JSON.stringify(parsedData.take(5)));
 * When we construct the wrapper for the lambda function we will consult SparkContext (or Utils??) to see what modules have been required for it and use SparkFiles.get(fileName) to find it's download location.
   * In org.eclairjs.nashorn.Utils.javaToJs() we invoke the JS function src.main.resources.Utils.createJavaWrapperObject() where we know the className that can be used to lookup what modules need to be added from previous addJavaScriptFile calls.
 
-#### Proposal 3 (currently under investigation):
+#### Proposal 3:
 * We currently load all of our Spark files in SparkBootstrap.js so they are all available on the driver.  This will stay the same.
 * With the code delivered for [Issue 111](https://github.com/EclairJS/eclairjs-nashorn/issues/111) we now have the ability to bind variables to lambda functions.  Since a 'require' is really just a variable declaration we can use this solution to pass module bindings to lambda functions that use them.
   * This improves on proposal 1 because the require will only have to be done once at the top of the file and can be bound to multiple lambdas if need be whereas with proposal 1 the user would have to setup variable declaration multiple times if same module was needed for more than one lambda function.
@@ -113,3 +113,15 @@ where the first argument is the data for the function that is an instance of a c
 
 Note: **_Given #6 above have to go through all of our Spark wrapper objects and make sure all of our modules properly require their dependencies and use module.exports_**
 
+#### Proposal 4 (currently under investigation):
+
+_When testing with cluster found that scripts were not getting loaded into Nashorn engine of Spark worker node thus proposal 4 is a modification to proposal 3 to accommodate this without having to serialize entire JS module body which could get quite large with dependency requires. We have to introduce use of SparkFiles since it appears a Nashorn only solution is not going to completely work without large overhead._
+
+Similar to proposal 3 above steps under investigation:
+
+1. Have our own require to figure out modules to load for lambdas and keep track of them
+2. Bind modules as args to lambdas that need them
+ * Serialize module path/load information so it can be found
+3. On createLambdaFunction call pass SparkContext along for current app
+4. Use SparkContext.addFile to add JS required files for Spark job to run on worker node before it gets invoked as Java Function wrapper.
+5. Once it passes thru Java Function wrapper via Invocable into Utils_invoke SparkFiles.get can be used to get the location of the required scripts that were downloaded into the worker node and then loaded (via eval) into the Nashorn engine as before when a bound module is found.  Difference is instead of JS body being serialized as part of the bound arg, it is retrieved via SparkFiles.
