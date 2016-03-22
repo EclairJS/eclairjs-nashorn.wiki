@@ -1,4 +1,4 @@
-Welcome to the central documentation for the **EclairJS Nashorn** project, a wrapper for the Apache Spark programming model which exposes the Spark API to JavaScript.  **EclairJS Nashorn** is being developed in parallel with [EclairJS Node](https://github.rtp.raleigh.ibm.com/EclairJS/eclairjs-node).   If you have not already done so, **please read through our [README](https://github.com/EclairJS/eclairjs-nashorn/)** on the main project page.
+Welcome to the central documentation for the **EclairJS Nashorn** project, a wrapper for the Apache Spark programming model which exposes the Spark API to JavaScript.  **EclairJS Nashorn** is being developed in parallel with [EclairJS Node](https://github.com/EclairJS/eclairjs-node).   If you have not already done so, **please read through our [README](https://github.com/EclairJS/eclairjs-nashorn/)** on the main project page.
 
 ## Sectional Navigation
 
@@ -15,4 +15,3 @@ Welcome to the central documentation for the **EclairJS Nashorn** project, a wra
 **Additional Documentation**
 - [API Documentation](API-Documentation)
 - [Development](Development)
-
