@@ -13,5 +13,6 @@ Welcome to the central documentation for the **EclairJS Nashorn** project, a wra
 - [Project and Community](https://github.com/EclairJS/eclairjs-node/wiki/Project-and-Community)
 
 **Additional Documentation**
+- [EclairJS Examples from Apache Spark](https://github.com/EclairJS/eclairjs-node/wiki/EclairJS-Spark-Examples)
 - [API Documentation](API-Documentation)
 - [Development](Development)
