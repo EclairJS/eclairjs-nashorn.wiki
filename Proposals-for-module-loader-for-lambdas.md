@@ -1,4 +1,4 @@
-See [Proposal 5]() below for final working proposal.
+See <a href="#proposal_5">Proposal 5</a> below for final working proposal.
 
 We have been having several design discussions around [Issue 12](https://github.com/EclairJS/eclairjs-nashorn/issues/12) and wanted to have a place to capture the architectural proposals/ideas that we are investigating as it is a relatively complicated problem to solve.  The main crux of the issue is we need a way to pass any modules required by a user that are used in lambda functions from the driver to the worker node that will execute the function.  For example consider the following:
 ```javascript
@@ -128,6 +128,7 @@ Similar to proposal 3 above steps under investigation:
 4. Use SparkContext.addFile to add JS required files for Spark job to run on worker node before it gets invoked as Java Function wrapper.
 5. Once it passes thru Java Function wrapper via Invocable into Utils_invoke SparkFiles.get can be used to get the location of the required scripts that were downloaded into the worker node and then loaded (via eval) into the Nashorn engine as before when a bound module is found.  Difference is instead of JS body being serialized as part of the bound arg, it is retrieved via SparkFiles.
 
+<span id="proposal_5"></span>
 #### Proposal 5 (final proposal):
 This is the final architecture that we found to work (on branch load-module) and that got merged to master:
 
