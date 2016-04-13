@@ -1,3 +1,5 @@
+See [Proposal 5]() below for final working proposal.
+
 We have been having several design discussions around [Issue 12](https://github.com/EclairJS/eclairjs-nashorn/issues/12) and wanted to have a place to capture the architectural proposals/ideas that we are investigating as it is a relatively complicated problem to solve.  The main crux of the issue is we need a way to pass any modules required by a user that are used in lambda functions from the driver to the worker node that will execute the function.  For example consider the following:
 ```javascript
 var sc = new SparkContext("local[*]", "Linear Regression Test");
@@ -113,7 +115,7 @@ where the first argument is the data for the function that is an instance of a c
 
 Note: **_Given #6 above have to go through all of our Spark wrapper objects and make sure all of our modules properly require their dependencies and use module.exports_**
 
-#### Proposal 4 (currently under investigation):
+#### Proposal 4:
 
 _When testing with cluster found that scripts were not getting loaded into Nashorn engine of Spark worker node thus proposal 4 is a modification to proposal 3 to accommodate this without having to serialize entire JS module body which could get quite large with dependency requires. We have to introduce use of SparkFiles since it appears a Nashorn only solution is not going to completely work without large overhead._
 
@@ -125,3 +127,21 @@ Similar to proposal 3 above steps under investigation:
 3. On createLambdaFunction call pass SparkContext along for current app
 4. Use SparkContext.addFile to add JS required files for Spark job to run on worker node before it gets invoked as Java Function wrapper.
 5. Once it passes thru Java Function wrapper via Invocable into Utils_invoke SparkFiles.get can be used to get the location of the required scripts that were downloaded into the worker node and then loaded (via eval) into the Nashorn engine as before when a bound module is found.  Difference is instead of JS body being serialized as part of the bound arg, it is retrieved via SparkFiles.
+
+#### Proposal 5 (final proposal):
+This is the final architecture that we found to work (on branch load-module) and that got merged to master:
+
+1. Have our own require to figure out modules to load for lambdas and keep track of them (a version of jvm-npm got used for this)
+2. Have user "require" any module they will use at top of file
+ * module.exports get assigned to user variable name
+3. All EclairJS modules require what they themselves need/use and define their exports.
+ * Rule of thumb for good module definition is one export per module.
+4. Bind modules as args to lambdas that need them
+ * Serialize module path/load information so it can be found
+5. On createLambdaFunction pass SparkContext along for current app
+ * SparkContext is used to determine if user is in clustered environment and if so prepares any custom modules for download to worker node
+ * SparkContext.addFile is used to add JS required files for Spark job to run on worker node before it gets invoked as Java Function wrapper (custom modules are zipped up to preserve path information)
+6. Once it passes thru Java Function wrapper via Invocable into Utils_invoke SparkFiles.get is used to get the location of any custom modules passed via zipfile that was downloaded into the worker node.  Zipfile is unzipped and modules used by lambda function are loaded.
+7. Both driver and worker nodes still get entire EclairJS JAR, but only what is required by the running code (either local or just lambda on worker node) is loaded to reduce the memory print and only load what is needed. 
+
+ 
