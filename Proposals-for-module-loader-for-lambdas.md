@@ -128,7 +128,7 @@ Similar to proposal 3 above steps under investigation:
 4. Use SparkContext.addFile to add JS required files for Spark job to run on worker node before it gets invoked as Java Function wrapper.
 5. Once it passes thru Java Function wrapper via Invocable into Utils_invoke SparkFiles.get can be used to get the location of the required scripts that were downloaded into the worker node and then loaded (via eval) into the Nashorn engine as before when a bound module is found.  Difference is instead of JS body being serialized as part of the bound arg, it is retrieved via SparkFiles.
 
-<span id="proposal_5"></span>
+<a name="proposal_5"></a>
 #### Proposal 5 (final proposal):
 This is the final architecture that we found to work (on branch load-module) and that got merged to master:
 
