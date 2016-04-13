@@ -1,4 +1,4 @@
-See <a href="#proposal_5">Proposal 5</a> below for final working proposal.
+See [Proposal 5](#proposal_5) below for final working proposal.
 
 We have been having several design discussions around [Issue 12](https://github.com/EclairJS/eclairjs-nashorn/issues/12) and wanted to have a place to capture the architectural proposals/ideas that we are investigating as it is a relatively complicated problem to solve.  The main crux of the issue is we need a way to pass any modules required by a user that are used in lambda functions from the driver to the worker node that will execute the function.  For example consider the following:
 ```javascript
