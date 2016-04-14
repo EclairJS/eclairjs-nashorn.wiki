@@ -2,7 +2,11 @@ As of 04/13/16 the master branch of EclairJS was updated such that "require" mus
 
 This was done to 1) reduce the memory print of what we load for the Spark worker nodes as well as 2) allow custom modules to be shipped to worker nodes in a clustered environment.
 
-The basic rule of thumb is if you use a class/module in your code then require it. Also note that if you use that class/module by the variable name you assign it to in a lambda function then pass the variable name into the lambda as a bound argument.
+The basic rules of thumb are:
+
+1. If you use a class/module in your code then require it. 
+2. If you use that class/module by the variable name you assign it to in a lambda function then pass the variable name into the lambda as a bound argument.
+3. Use full path to module in your require statement ```var DataFrame = require('eclairjs/sql/DataFrame');```
 
 All of the examples in our repository have been updated to reflect this and a simple example is given below as well.
 ```Javascript
