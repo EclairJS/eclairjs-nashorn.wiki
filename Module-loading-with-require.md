@@ -6,7 +6,10 @@ The basic rules of thumb are:
 
 1. If you use a class/module in your code then require it. 
 2. If you use that class/module by the variable name you assign it to in a lambda function then pass the variable name into the lambda as a bound argument.
-3. Use full path to module in your require statement ```var DataFrame = require('eclairjs/sql/DataFrame');```
+3. Use full path to module in your require statement: 
+```JavaScript
+var DataFrame = require('eclairjs/sql/DataFrame');
+```
 
 All of the examples in our repository have been updated to reflect this and a simple example is given below as well.
 ```Javascript
