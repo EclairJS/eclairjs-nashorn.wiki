@@ -1,12 +1,21 @@
-As of 04/13/16 the master branch of EclairJS was updated such that "require" must now be used for module loading. If you have an EclairJS module or custom module you wish to use in a lambda function you must require it at the top of your file and bind it as an argument to your lambda function.
+As of 04/13/16 the master branch of EclairJS was updated such that "require" must now be used for module loading. This is also true of Nashorn release ```0.4``` on.  If you have an EclairJS module or custom module you wish to use you must require it at the top of your file.  Additionally, if you wish to use that module in a lambda (a.k.a. anonymous) function you must bind it as an argument to your lambda function.
 
 This was done to 1) reduce the memory print of what we load for the Spark worker nodes as well as 2) allow custom modules to be shipped to worker nodes in a clustered environment.
 
 The basic rules of thumb are:
 
-1. If you use a class/module in your code then require it. 
-2. If you use that class/module by the variable name you assign it to in a lambda function then pass the variable name into the lambda as a bound argument.
-3. Use full path to module in your require statement: 
+* If you use a class/module in your code then require it.
+* If you use that class/module by the variable name you assign it to in a lambda function then pass the variable name into the lambda as a bound argument.
+```JavaScript
+var LabeledPoint = require('eclairjs/mllib/regression/LabeledPoint');
+var DenseVector = require('eclairjs/mllib/linalg/DenseVector');
+var parsedData = data.map(function (s, LabeledPoint, DenseVector) {
+    var parts = s.split(",");
+    var features = parts[1].split(" ");
+    return new LabeledPoint(parts[0], new DenseVector(features));
+}, [LabeledPoint, DenseVector]);
+```
+* Use full path to module in your require statement: 
 ```JavaScript
 var DataFrame = require('eclairjs/sql/DataFrame');
 ```
@@ -18,7 +27,7 @@ All of the examples in our repository have been updated to reflect this and a si
  */
 var LabeledPoint = require('eclairjs/mllib/regression/LabeledPoint');
 var DenseVector = require('eclairjs/mllib/linalg/DenseVector');
-var LinearRegressionWithSGD = require('eclairjs/mllib/regression/LinearRegressionWithSGD')
+var LinearRegressionWithSGD = require('eclairjs/mllib/regression/LinearRegressionWithSGD');
 
 var sparkConf = new SparkConf().setAppName("Linear Regression Example");
 var sc = new SparkContext(sparkConf);
