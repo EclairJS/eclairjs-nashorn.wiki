@@ -88,3 +88,17 @@ parseInt = function(string, radix) {
     return val;
 };
 ```` 
+### Automatic conversion of Arrays to/from Java/JavaScript
+Convert arrays from JavaScript to Java is not automatic  if we have a JavaScript array of int[] we must do
+````
+ret = Java.to(l, "int[]");
+````
+for double[]
+````
+ret = Java.to(l, "double[]");
+````
+for Object[]
+````
+ret = Java.to(l);
+````
+and for a Java array we need to call ```` var keys = Java.from(javaObj.keySet().toArray());````
