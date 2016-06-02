@@ -54,3 +54,37 @@ or
     var xx = complete_ratings_raw_data_JavaObj.filter(boolFunctionExtender);
 ````
 will throw the exception ````Exception in thread "main" java.lang.RuntimeException: org.apache.spark.SparkException: Task not serializable ````
+
+### [Nashorn parseInt](http://docs.oracle.com/javase/8/docs/technotes/guides/scripting/prog_guide/javascript.html#A1147390) returns a java.lang.Double
+````
+var x = parseInt("3");
+print(x.getClass()); // prints java.lang.Double
+````
+This causes class cast exceptions when running many mllib classes. One way to fix this would be to add ````RDD.map()```` to every place we run into the class cast exceptions and insure we have the correct types by using ````java.lang.Integer.parseInt()```` to ensure integers. But a better solution would be to just "monkey patch" the Nashorn implementation of parseInt.
+````
+/**
+ *  We need to replace the Nashorn's implementation of parseInt becouse it returns
+ *  a java.lang.Double. Why you ask, that is a good question!
+ *  Any way this really mess up spark as we need a parseInt to be a java.lang.Integer
+ *  so we will replace it globally with an implementation that works for spark
+ * @param string
+ * @param radix
+ * @returns {Number}
+ * @private
+ */
+parseInt = function(string, radix) {
+
+    var val = NaN;
+    try{
+        if (radix) {
+            val = java.lang.Integer.parseInt(string, radix);
+        } else {
+            val = java.lang.Integer.parseInt(string);
+        }
+    } catch (e) {
+        // bad parseInt value
+    }
+
+    return val;
+};
+```` 
