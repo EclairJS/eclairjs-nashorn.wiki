@@ -102,3 +102,19 @@ for Object[]
 ret = Java.to(l);
 ````
 and for a Java array we need to call ```` var keys = Java.from(javaObj.keySet().toArray());````
+
+### Performance penetal using anonymous functions instead of looping for Arrays
+We have notices that looping through and array is faster than using LAMBDA functions to process the array
+````
+    a.forEach(function(x) {
+        args.push(x);
+    });
+    
+````
+takes longer than 
+````
+    for (var i = 1; i < arguments.length; i++) {
+        args.push(Serialize.javaToJs(arguments[i]));
+    }
+````
+The above code snippet is from ````Utils_invoke```` So this code is invoked every time we "setup" to call a users LAMBDA functions. I would suspect that the issues is setting up the stack for the anonymous function, while this may not be significant if this were to only happen once but with large datasets like movieLen (100M) this time would be significant. 
