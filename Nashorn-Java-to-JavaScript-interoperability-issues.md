@@ -118,3 +118,94 @@ takes longer than
     }
 ````
 The above code snippet is from ````Utils_invoke```` So this code is invoked every time we "setup" to call a users LAMBDA functions. I would suspect that the issues is setting up the stack for the anonymous function, while this may not be significant if this were to only happen once but with large datasets like movieLen (100M) this time would be significant. 
+
+### Running the LAMBDA functions in Nashorn.
+Running the LAMBDA functions in Nashorn has a cost, running code that just loads a large dataset and filters the dataset removing a string.
+````
+    var obj = complete_ratings_raw_data.getJavaObject();
+
+    var start = new Date().getTime();
+    var complete_ratings_data = obj.filter(new org.eclairjs.nashorn.JSFunctionTest());
+
+
+    print("There are recommendations in the complete dataset:  " + complete_ratings_data.count());
+
+    var end = new Date().getTime();
+    var time = end - start;
+    print('Execution time: ' + time + " milliseconds");
+````
+Running the filter in Java with 
+````
+package org.eclairjs.nashorn;
+
+import org.apache.commons.lang.ArrayUtils;
+import org.apache.spark.api.java.function.Function;
+
+import javax.script.Invocable;
+import javax.script.ScriptEngine;
+
+public class JSFunctionTest implements Function {
+
+
+    public JSFunctionTest() {
+
+    }
+
+    @SuppressWarnings({ "null", "unchecked" })
+    @Override
+    public Object call(Object l) {
+        String line = (String) l;
+        if (line.equals("userId,movieId,rating,timestamp")) {
+            return false;
+        } else {
+            return true;
+        }
+    }
+}
+````
+gives us a time of
+````
+There are recommendations in the complete dataset:  22884377
+Execution time: 2379 milliseconds
+````
+Changing the LAMDA to run in nashorn using
+````
+import org.apache.commons.lang.ArrayUtils;
+import org.apache.spark.api.java.function.Function;
+
+import javax.script.Invocable;
+import javax.script.ScriptEngine;
+
+public class JSFunctionTest2 implements Function {
+
+    private Object fn = null;
+
+    public JSFunctionTest2() {
+
+    }
+
+    @SuppressWarnings({ "null", "unchecked" })
+    @Override
+    public Object call(Object l) throws Exception {
+        ScriptEngine e =  NashornEngineSingleton.getEngine();
+        if (this.fn == null) {
+            String func = "function myTestFunc(line) { return line != \"userId,movieId,rating,timestamp\";}";
+            this.fn = e.eval(func);
+        }
+        Invocable invocable = (Invocable) e;
+
+        Object params[] = {this.fn, l};
+
+
+        Object ret = invocable.invokeFunction("myTestFunc", params);
+
+        return ret;
+    }
+}
+````
+gives us a time of:
+````
+There are recommendations in the complete dataset:  22884378
+Execution time: 8372 milliseconds
+````
+just using Nashorn to run the equivalent JavaScript code without our serialization cost us 60 milliseconds   
