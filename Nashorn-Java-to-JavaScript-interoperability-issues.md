@@ -209,3 +209,10 @@ There are recommendations in the complete dataset:  22884378
 Execution time: 8372 milliseconds
 ````
 just using Nashorn to run the equivalent JavaScript code without our serialization cost us 60 milliseconds   
+
+#### String concatenation in LAMBDA functions in Nashorn.
+
+When loading the large dataset, and the Lambda function contains a String concatenation ( "something"+obj),
+the time is 90 seconds
+
+When the String concatenation is removed, the time is only 45 seconds.   
