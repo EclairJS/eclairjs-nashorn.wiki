@@ -216,3 +216,77 @@ When loading the large dataset, and the Lambda function contains a String concat
 the time is 90 seconds
 
 When the String concatenation is removed, the time is only 45 seconds.   
+
+### Wrapping Java object with a JavaScript object
+We need to place the Java object inside a JavaScript object so that the JavaScript programmer can use common JavaScript programming practices in their Spark code. 
+For example a LAMBDA function like:
+````
+ var small_movies_titles = small_movies_data.mapToPair(
+        function( tuple2) { // Tuple2
+            print("tuple2 JSON= " + JSON.stringify(tuple2));
+            return new Tuple2(tuple2._1(), tuple2._2());
+
+        });
+````
+If tuple2 is a scala Tuple2 the output result from the ````JSON.stringify(tuple2)```` is ````undefined```` The reason for this is [JSON.stringify doesn't stringify POJOs, and  can't be extended by Nashorn to stringify POJOs](http://mail.openjdk.java.net/pipermail/nashorn-dev/2013-September/002013.html)
+So in order to support common JavaScript practices like ````JSON.stringify```` we have a JavaScript object ````Tuple2```` takes a Java Tuple object.
+````
+(function () {
+
+    var JavaWrapper = require(EclairJS_Globals.NAMESPACE + '/JavaWrapper');
+    var Logger = require(EclairJS_Globals.NAMESPACE + '/Logger');
+    var Utils = require(EclairJS_Globals.NAMESPACE + '/Utils');
+    var javaTuple2 = Java.type('scala.Tuple2');
+    /**
+     * @classdesc
+     * @param {object} obj
+     * @param {object} obj
+     * @constructor
+     * @memberof module:eclairjs
+     */
+    var Tuple2 = function () {
+        this.logger = Logger.getLogger("Tuple2_js");
+        var jvmObject;
+        if (arguments.length == 2) {
+            jvmObject = new javaTuple2(Serialize.jsToJava(arguments[0]), Serialize.jsToJava(arguments[1]));
+        } else {
+            jvmObject = Utils.unwrapObject(arguments[0]);
+        }
+        JavaWrapper.call(this, jvmObject);
+
+    };
+
+    Tuple2.prototype = Object.create(JavaWrapper.prototype);
+
+    Tuple2.prototype.constructor = Tuple2;
+
+    /**
+     *
+     * @returns {object}
+     */
+    Tuple2.prototype._1 = function () {
+        return Utils.javaToJs( this.getJavaObject()._1());
+    };
+
+    /**
+     *
+     * @returns {object}
+     */
+    Tuple2.prototype._2 = function () {
+        return Utils.javaToJs( this.getJavaObject()._2());
+    };
+
+    Tuple2.prototype.toJSON = function () {
+        var jsonObj = {};
+        jsonObj[0] = this._1();
+        jsonObj[1] = this._2();
+        jsonObj.length = 2;
+        return jsonObj;
+
+    };
+
+    module.exports = Tuple2;
+
+})();
+````
+Before calling the LAMBDA function we create a new JavaScript Tuple2 ````var tuple2 = new Tuple2(javaTuple2);```` and pass the JavaScript ````tuple2```` as a argument to the LAMBDA. Now when the JavaScript ````JSON.stringify```` the JavaScript ````Tuple2.toJSON```` method is invoked and the sting ````{"0":"value1", "1":"value2"} ```` is returned from ````JSON.Stringify(tuple2)```` as the JavaScript programmer would expect.
