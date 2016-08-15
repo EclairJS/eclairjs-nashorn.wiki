@@ -8,6 +8,7 @@ Welcome to the central documentation for the **EclairJS Nashorn** project, a wra
 
 **Installation & Usage**
 - [Build from Source - See README](https://github.com/EclairJS/eclairjs-nashorn/)
+- [Running your EclairJS applications with your IBM BlueMix Analytics for Apache Spark instance.](BlueMix-Analytics-for-Apache-Spark)
 
 **Additional Documentation**
 - [EclairJS Examples from Apache Spark](https://github.com/EclairJS/eclairjs-node/wiki/EclairJS-Spark-Examples)
