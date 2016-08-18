@@ -35,3 +35,30 @@ bin/eclairjs-bluemix-spark-submit.sh /
 --master https://spark.bluemix.net  file://test.js
 ````
 The generated log file lists the steps taken by the IBM BlueMix ````spark-submit.sh```` script are located in the folder where you run the script. ````eclairjs-bluemix-spark-submit.sh```` is a convince script that uses IBM BlueMix ````spark-submit.sh```` for submitting Spark Jobs to the IBM BlueMix Spark service. For more details about [using spark-submit.](https://console.ng.bluemix.net/docs/services/AnalyticsforApacheSpark/index-gentopic3.html#using_spark-submit)
+
+## Using IBM BlueMix Object Store Service in your Spark Application.
+[IBM® Object Storage for Bluemix®](https://console.ng.bluemix.net/catalog/services/object-storage/) provides you with access to a fully provisioned Swift Object Storage account to manage your data. Swift provides a fully distributed, API-accessible storage platform. You can use it directly in your applications or for backups, making it ideal for cost effective, scale-out storage.
+
+To get started with Object Storage:
+
+1. Provision your Object Storage instance from the Bluemix catalog.
+2. Configure your Object Storage instance and click Create, leave Unbound option for the App field.
+3. Create a storage container, through the [web UI, the CLI or REST API](https://console.ng.bluemix.net/docs/services/ObjectStorage/objectstorge_usingobjectstorage.html#using-object-storage-ui) 
+4. Add your files to the storage container.
+5. Record your service Service Credentials for your service instance, they will be needed in your Spark application.
+6. Add the following lines of code to allow Apache Spark Hadoop to connect to your Object Storage.
+````
+sc.setHadoopConfiguration("fs.swift.service.softlayer.auth.url",
+                          "https://identity.open.softlayer.com/v3/auth/tokens"
+                         );
+sc.setHadoopConfiguration("fs.swift.service.softlayer.auth.endpoint.prefix", "endpoints");
+sc.setHadoopConfiguration("fs.swift.service.softlayer.tenant", "productId"); // productId
+sc.setHadoopConfiguration("fs.swift.service.softlayer.username", "user_id"); // userId
+sc.setHadoopConfiguration("fs.swift.service.softlayer.password", "secret"); // password
+sc.setHadoopConfiguration("fs.swift.service.softlayer.apikey", "secret"); // password
+// Use the swift:// protocol when accessing your files
+replace container with your storage container name and object with your file object name.
+var rdd = sc.textFile("swift://container.softlayer/object"). 
+````
+A working example can be found in the [eclairJS-examples git repository.](https://github.com/EclairJS/eclairjs-examples/blob/master/bluemix-spark-submit/bluemix_word_count.js) 
+
