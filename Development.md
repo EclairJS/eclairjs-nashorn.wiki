@@ -4,7 +4,7 @@
 2. Download and Install  [IntelliJ IDEA 15 Ultimate](https://www.jetbrains.com/idea/download/) Ultimate is required for the mixed Java/JavaScript debugging.
 3. Open IntelliJ from the menu "File -> open" When the Maven project is opened, IntelliJ will display the message "Maven projects need to be imported" select "Enable auto-import"
 4. From the menu bar Run -> Edit Cnnfigurations…
-5. Create a new new Java “Application” configuration.![intelliJ](images/intellij_run_config.png)
+5. Create a new new Java “Application” configuration.![intelliJ](images/intellij_run_config1.png)
 6. Save SparkJS configuration.
 7. From the menu "Run SparkJS" or "Debug SparkJS"
 
